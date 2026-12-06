@@ -30,6 +30,7 @@ Run:   python ncu_vision.py                                              (defaul
 Plots: python plot_ncu.py ../results/v2.2_results/ncu_<jobid>
 """
 import argparse
+import difflib
 import glob
 import io
 import json
@@ -189,23 +190,27 @@ def run_ncu(ncu, model, batch, mset, metrics, rep_dir):
 
 # ---------------------------------------------------------------- combining the two metric sets
 def combine(mem, comp, model, batch):
-    """One row per kernel. The two runs launch the same kernels in the same order; rows whose
-    kernel name differs between the runs (cuDNN chose differently) keep only the memory metrics."""
+    """One row per kernel (from the memory run), with the compute run's metrics added.
+    The two runs are separate program runs, and cuDNN can pick a different algorithm for a few
+    layers in each. So the two kernel lists are lined up by name (like a 'diff'): kernels that
+    appear in both get both metric sets; a kernel that only one run used keeps its own metrics only."""
     from profile_vision import kernel_kind, short_kernel_name
+    mem = mem.sort_values("ID").reset_index(drop=True)
+    comp = comp.sort_values("ID").reset_index(drop=True)
     rows = mem.rename(columns=SHORT)[["ID", "Kernel Name"] + [SHORT[c] for c in mem.columns if c in SHORT]]
     comp_cols = {c: SHORT[c] for c in comp.columns if c in SHORT and c != "gpu__time_duration.sum"}
-    c = comp[["ID", "Kernel Name"] + list(comp_cols)].rename(columns={**comp_cols, "Kernel Name": "name_c"})
-    rows = rows.merge(c, on="ID", how="left")
-    same = rows["Kernel Name"] == rows["name_c"]
-    if (~same).any():
-        print(f"  {(~same).sum()} of {len(rows)} kernels differ between the two runs: compute metrics left empty",
-              flush=True)
-        rows.loc[~same, list(comp_cols.values())] = float("nan")
+    match = difflib.SequenceMatcher(None, list(mem["Kernel Name"]), list(comp["Kernel Name"]), autojunk=False)
+    pairs = {blk.a + j: blk.b + j for blk in match.get_matching_blocks() for j in range(blk.size)}
+    for c, short in comp_cols.items():
+        rows[short] = [comp.at[pairs[i], c] if i in pairs else float("nan") for i in range(len(rows))]
+    if len(pairs) < len(rows):
+        print(f"  {len(rows) - len(pairs)} of {len(rows)} kernels only in the memory run "
+              f"(cuDNN chose differently): their compute metrics are empty", flush=True)
     rows["kernel"] = rows["Kernel Name"].map(short_kernel_name)
     rows["kind"] = rows["Kernel Name"].map(kernel_kind)
     rows.insert(0, "batch_size", batch)
     rows.insert(0, "model", model)
-    return rows.drop(columns=["Kernel Name", "name_c"])
+    return rows.drop(columns=["Kernel Name"])
 
 
 def add_derived(df):
