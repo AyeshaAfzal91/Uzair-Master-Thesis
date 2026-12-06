@@ -69,8 +69,7 @@ METRICS = {
         "gpu__time_duration.sum",
         "sm__throughput.avg.pct_of_peak_sustained_elapsed",              # SMs busy, % of peak
         "dram__throughput.avg.pct_of_peak_sustained_elapsed",            # DRAM busy, % of peak
-        "sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active",  # tensor cores (mma)
-        "sm__pipe_tensor_op_gmma_cycles_active.avg.pct_of_peak_sustained_active",  # tensor cores (Hopper wgmma)
+        # tensor-core metrics are added from ncu's own metric list (names differ between versions)
         "sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active",   # normal FP32 units (FMA)
         "sm__warps_active.avg.pct_of_peak_sustained_active",             # occupancy
     ],
@@ -85,8 +84,6 @@ SHORT = {  # metric -> column name in ncu_kernels.csv
     "lts__t_sector_hit_rate.pct": "l2_hit_pct",
     "sm__throughput.avg.pct_of_peak_sustained_elapsed": "sm_busy_pct",
     "dram__throughput.avg.pct_of_peak_sustained_elapsed": "dram_busy_pct",
-    "sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active": "tensor_mma_pct",
-    "sm__pipe_tensor_op_gmma_cycles_active.avg.pct_of_peak_sustained_active": "tensor_wgmma_pct",
     "sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active": "fma_pct",
     "sm__warps_active.avg.pct_of_peak_sustained_active": "occupancy_pct",
 }
@@ -131,9 +128,18 @@ def find_ncu():
 
 
 def usable_metrics(ncu):
-    """Keep only metrics this GPU/ncu version offers (an unknown metric would stop ncu)."""
+    """Keep only metrics this GPU/ncu version offers (an unknown metric would stop ncu).
+    Tensor-core activity: every 'sm__pipe_tensor*_cycles_active' metric this ncu offers
+    (e.g. one for all tensor work, or separate ones for mma / wgmma)."""
     listing = subprocess.run([ncu, "--query-metrics"], capture_output=True, text=True).stdout
     names = set(re.findall(r"^([a-z0-9]+__[a-z0-9_]+)", listing, flags=re.M))
+    for base in sorted(n for n in names if re.fullmatch(r"sm__pipe_tensor\w*_cycles_active", n)):
+        metric = base + ".avg.pct_of_peak_sustained_active"
+        SHORT[metric] = "tensor_" + (base[len("sm__pipe_tensor_"):-len("_cycles_active")] or "all") + "_pct"
+        if metric not in METRICS["compute"]:
+            METRICS["compute"].append(metric)
+    print(f"  tensor-core metrics found: {[SHORT[m] for m in METRICS['compute'] if SHORT.get(m, '').startswith('tensor_')]}",
+          flush=True)
     keep = {}
     for mset, wanted in METRICS.items():
         if len(names) >= 50:
@@ -171,10 +177,11 @@ def run_ncu(ncu, model, batch, mset, metrics, rep_dir):
     cmd += [sys.executable, os.path.abspath(__file__), "--target", model, "--batch", str(batch)]
     p = subprocess.run(cmd, capture_output=True, text=True, cwd=HERE)
     log = p.stdout + p.stderr
-    if p.returncode != 0 or not os.path.exists(rep + ".ncu-rep"):
+    report = next((rep + ext for ext in (".ncu-rep", ".ncu-repz") if os.path.exists(rep + ext)), None)  # repz = compressed
+    if p.returncode != 0 or report is None:
         return None, log
     with open(rep + ".csv", "w") as f:
-        subprocess.run([ncu, "--import", rep + ".ncu-rep", "--csv", "--page", "raw", "--print-units", "base",
+        subprocess.run([ncu, "--import", report, "--csv", "--page", "raw", "--print-units", "base",
                         "--print-kernel-base", "demangled"], stdout=f, check=True)
     passes = sorted({int(n) for n in re.findall(r"(\d+) pass", log)})
     return read_ncu_csv(rep + ".csv"), passes
@@ -205,8 +212,10 @@ def add_derived(df):
     df["time_us"] = df.time_ns / 1000
     df["dram_MB"] = (df.dram_read_B + df.dram_write_B) / 1e6
     df["dram_GBps"] = (df.dram_read_B + df.dram_write_B) / df.time_ns        # bytes per ns = GB/s
-    tensor = [c for c in ("tensor_mma_pct", "tensor_wgmma_pct") if c in df]
-    if tensor:
+    tensor = [c for c in df.columns if c.startswith("tensor_") and c.endswith("_pct") and c != "tensor_pct"]
+    if "tensor_all_pct" in tensor:
+        df["tensor_pct"] = df["tensor_all_pct"]
+    elif tensor:
         df["tensor_pct"] = df[tensor].fillna(0).sum(axis=1).where(df[tensor].notna().any(axis=1))
     if {"sm_busy_pct", "dram_busy_pct"} <= set(df.columns):
         sm, dram = df.sm_busy_pct, df.dram_busy_pct
@@ -253,7 +262,8 @@ def main():
     profile_dir = a.profile or next(iter(sorted(glob.glob(os.path.join(RESULTS, "profile_*")),
                                                 key=os.path.getmtime, reverse=True)), None)
     plan = [(m, b) for m in a.models for b in sorted(set(a.batches) | set(EXTRA.get(m, []) if a.batches == BATCHES else []))]
-    info = {"ncu": version, "metrics": metrics, "profile_roles_from": profile_dir, "runs": []}
+    info = {"ncu": version, "metrics": metrics, "columns": {m: SHORT.get(m) for ms in metrics.values() for m in ms},
+            "profile_roles_from": profile_dir, "runs": []}
 
     tables = []
     for i, (model, batch) in enumerate(plan, 1):
