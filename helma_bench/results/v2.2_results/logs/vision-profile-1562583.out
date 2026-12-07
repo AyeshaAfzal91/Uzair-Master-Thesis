@@ -1,0 +1,190 @@
+### Starting TaskPrologue of job 1562583 on h13-21 at Sun Dec  6 08:25:16 PM CET 2026
+Running on cores 96-127 with governor performance
+Sun Dec  6 20:25:16 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:C6:00.0 Off |                    0 |
+| N/A   42C    P0             68W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+Sun Dec  6 20:25:16 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:C6:00.0 Off |                    0 |
+| N/A   42C    P0             68W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+===== resnet50.a1_in1k =====
+  bs      1 |     0.976 ms |    976.44 us/img | launch overhead  62.2% |   0.12 GB | conv_kxk 37% (latency-bound), conv_1x1 31% (latency-bound), norm 18% (memory-bound)
+  bs      2 |     1.168 ms |    583.95 us/img | launch overhead  65.8% |   0.14 GB | conv_kxk 35% (latency-bound), conv_1x1 32% (memory-bound), norm 17% (memory-bound)
+  bs      4 |     1.594 ms |    398.46 us/img | launch overhead  54.7% |   0.70 GB | conv_kxk 31% (latency-bound), conv_1x1 31% (memory-bound), norm 19% (memory-bound)
+  bs      8 |     2.647 ms |    330.87 us/img | launch overhead  26.7% |   0.26 GB | conv_1x1 28% (memory-bound), conv_kxk 25% (latency-bound), norm 22% (memory-bound)
+  bs     16 |     5.221 ms |    326.30 us/img | launch overhead   5.7% |   0.42 GB | conv_1x1 26% (memory-bound), norm 24% (memory-bound), conv_kxk 21% (latency-bound)
+  bs     32 |    10.605 ms |    331.40 us/img | launch overhead   2.8% |   0.73 GB | norm 25% (memory-bound), conv_1x1 24% (memory-bound), conv_kxk 19% (latency-bound)
+  bs     64 |    21.365 ms |    333.84 us/img | launch overhead   1.4% |   1.36 GB | norm 25% (memory-bound), conv_1x1 23% (memory-bound), conv_kxk 18% (latency-bound)
+  bs    128 |    42.308 ms |    330.53 us/img | launch overhead   0.9% |   2.61 GB | norm 25% (memory-bound), conv_1x1 23% (memory-bound), activation 18% (memory-bound)
+  bs    256 |    83.918 ms |    327.81 us/img | launch overhead   0.6% |   5.11 GB | norm 25% (memory-bound), conv_1x1 22% (memory-bound), activation 18% (memory-bound)
+  bs    512 |   167.520 ms |    327.19 us/img | launch overhead   0.7% |  10.13 GB | norm 25% (memory-bound), conv_1x1 22% (memory-bound), activation 18% (memory-bound)
+  bs   1024 |   334.393 ms |    326.56 us/img | launch overhead   1.1% |  20.15 GB | norm 25% (memory-bound), conv_1x1 22% (memory-bound), activation 18% (memory-bound)
+  bs   2048 |   685.599 ms |    334.76 us/img | launch overhead   2.2% |  40.19 GB | conv_1x1 24% (memory-bound), norm 24% (memory-bound), activation 18% (memory-bound)
+  bs   4096 |  1411.477 ms |    344.60 us/img | launch overhead   4.6% |  80.28 GB | conv_1x1 27% (memory-bound), norm 23% (memory-bound), activation 17% (memory-bound)
+  bs   8192 | OOM -> stop
+
+===== convnext_tiny.in12k_ft_in1k =====
+  bs      1 |     0.740 ms |    739.68 us/img | launch overhead  70.5% |   0.14 GB | conv_depthwise 23% (latency-bound), mlp.fc2 20% (memory-bound), norm 17% (latency-bound)
+  bs      2 |     0.968 ms |    484.03 us/img | launch overhead  69.6% |   0.16 GB | conv_depthwise 27% (latency-bound), norm 18% (latency-bound), mlp.fc2 17% (memory-bound)
+  bs      4 |     1.446 ms |    361.48 us/img | launch overhead  55.5% |   0.21 GB | conv_depthwise 29% (latency-bound), norm 19% (latency-bound), mlp.fc1 14% (memory-bound)
+  bs      8 |     2.641 ms |    330.18 us/img | launch overhead  19.5% |   0.30 GB | conv_depthwise 28% (latency-bound), norm 19% (latency-bound), mlp.fc2 13% (memory-bound)
+  bs     16 |     5.140 ms |    321.25 us/img | launch overhead   4.0% |   0.48 GB | conv_depthwise 26% (latency-bound), norm 20% (latency-bound), mlp.act 15% (memory-bound)
+  bs     32 |    10.361 ms |    323.78 us/img | launch overhead   1.8% |   0.85 GB | conv_depthwise 25% (latency-bound), norm 19% (latency-bound), mlp.act 16% (memory-bound)
+  bs     64 |    20.778 ms |    324.66 us/img | launch overhead   0.7% |   1.58 GB | conv_depthwise 25% (latency-bound), norm 19% (latency-bound), mlp.act 16% (memory-bound)
+  bs    128 |    41.298 ms |    322.64 us/img | launch overhead   0.7% |   3.04 GB | conv_depthwise 25% (latency-bound), norm 19% (latency-bound), mlp.act 16% (memory-bound)
+  bs    256 |    82.863 ms |    323.69 us/img | launch overhead   0.0% |   5.97 GB | conv_depthwise 26% (latency-bound), norm 20% (latency-bound), mlp.act 16% (memory-bound)
+  bs    512 |   165.018 ms |    322.30 us/img | launch overhead   0.5% |  11.84 GB | conv_depthwise 26% (latency-bound), norm 19% (latency-bound), mlp.act 16% (memory-bound)
+  bs   1024 |   329.889 ms |    322.16 us/img | launch overhead   1.4% |  23.56 GB | conv_depthwise 26% (latency-bound), norm 19% (latency-bound), mlp.act 16% (memory-bound)
+  bs   2048 |   660.273 ms |    322.40 us/img | launch overhead  11.0% |  47.00 GB | conv_depthwise 26% (latency-bound), norm 19% (latency-bound), mlp.act 16% (memory-bound)
+  bs   4096 | OOM -> stop
+
+===== tf_efficientnetv2_s.in21k_ft_in1k =====
+  bs      1 |     2.090 ms |   2089.77 us/img | launch overhead  71.6% |   0.11 GB | squeeze_excite 28% (latency-bound), norm 26% (memory-bound), conv_1x1 23% (latency-bound)
+  bs      2 |     2.680 ms |   1339.79 us/img | launch overhead  74.2% |   0.15 GB | squeeze_excite 26% (latency-bound), conv_1x1 24% (latency-bound), norm 24% (memory-bound)
+  bs      4 |     3.557 ms |    889.19 us/img | launch overhead  66.8% |   0.21 GB | norm 26% (memory-bound), conv_1x1 22% (memory-bound), squeeze_excite 21% (latency-bound)
+  bs      8 |     5.730 ms |    716.25 us/img | launch overhead  45.4% |   0.34 GB | norm 29% (memory-bound), conv_1x1 20% (memory-bound), conv_kxk 18% (latency-bound)
+  bs     16 |    11.020 ms |    688.77 us/img | launch overhead   5.7% |   0.59 GB | norm 33% (memory-bound), conv_kxk 19% (latency-bound), conv_1x1 17% (memory-bound)
+  bs     32 |    22.633 ms |    707.29 us/img | launch overhead   2.9% |   1.09 GB | norm 36% (memory-bound), conv_kxk 18% (latency-bound), conv_1x1 16% (memory-bound)
+  bs     64 |    44.401 ms |    693.76 us/img | launch overhead   1.5% |   2.09 GB | norm 39% (memory-bound), conv_kxk 18% (latency-bound), conv_depthwise 16% (memory-bound)
+  bs    128 |    84.926 ms |    663.48 us/img | launch overhead   0.8% |   4.09 GB | norm 41% (memory-bound), conv_depthwise 17% (memory-bound), conv_kxk 16% (memory-bound)
+  bs    256 |   168.598 ms |    658.59 us/img | launch overhead   0.8% |   8.09 GB | norm 41% (memory-bound), conv_depthwise 17% (memory-bound), conv_kxk 17% (memory-bound)
+  bs    512 |   334.933 ms |    654.17 us/img | launch overhead   0.9% |  16.09 GB | norm 41% (memory-bound), conv_kxk 17% (latency-bound), conv_depthwise 17% (memory-bound)
+  bs   1024 |   671.397 ms |    655.66 us/img | launch overhead   1.5% |  32.10 GB | norm 41% (memory-bound), conv_kxk 17% (latency-bound), conv_depthwise 17% (memory-bound)
+  bs   2048 |  1359.872 ms |    664.00 us/img | launch overhead   2.1% |  64.11 GB | norm 40% (memory-bound), conv_kxk 17% (latency-bound), conv_depthwise 16% (memory-bound)
+  bs   4096 | OOM -> stop
+
+===== swin_tiny_patch4_window7_224.ms_in1k =====
+  bs      1 |     0.893 ms |    892.73 us/img | launch overhead  83.5% |   0.16 GB | attention.core 36% (latency-bound), other 15% (latency-bound), norm 12% (latency-bound)
+  bs      2 |     1.150 ms |    575.18 us/img | launch overhead  82.9% |   0.18 GB | attention.core 37% (latency-bound), other 15% (memory-bound), norm 12% (latency-bound)
+  bs      4 |     1.458 ms |    364.48 us/img | launch overhead  78.2% |   0.21 GB | attention.core 36% (memory-bound), other 16% (memory-bound), norm 14% (latency-bound)
+  bs      8 |     2.154 ms |    269.26 us/img | launch overhead  68.2% |   0.27 GB | attention.core 35% (memory-bound), other 17% (memory-bound), norm 15% (latency-bound)
+  bs     16 |     3.896 ms |    243.50 us/img | launch overhead  43.3% |   0.40 GB | attention.core 34% (memory-bound), other 17% (memory-bound), norm 14% (memory-bound)
+  bs     32 |     7.923 ms |    247.61 us/img | launch overhead   3.8% |   0.65 GB | attention.core 33% (memory-bound), other 18% (memory-bound), norm 14% (memory-bound)
+  bs     64 |    16.193 ms |    253.02 us/img | launch overhead   1.9% |   1.15 GB | attention.core 33% (memory-bound), other 19% (memory-bound), norm 14% (memory-bound)
+  bs    128 |    32.742 ms |    255.79 us/img | launch overhead   1.0% |   2.16 GB | attention.core 32% (memory-bound), other 20% (memory-bound), norm 14% (memory-bound)
+  bs    256 |    64.852 ms |    253.33 us/img | launch overhead   0.7% |   4.17 GB | attention.core 32% (memory-bound), other 20% (memory-bound), norm 14% (memory-bound)
+  bs    512 |   129.115 ms |    252.18 us/img | launch overhead   0.0% |   8.18 GB | attention.core 32% (memory-bound), other 20% (memory-bound), norm 14% (memory-bound)
+  bs   1024 |   257.324 ms |    251.29 us/img | launch overhead   0.1% |  16.22 GB | attention.core 32% (memory-bound), other 20% (memory-bound), norm 14% (memory-bound)
+  bs   2048 |   516.250 ms |    252.08 us/img | launch overhead   0.1% |  32.29 GB | attention.core 32% (memory-bound), other 20% (memory-bound), norm 14% (memory-bound)
+  bs   4096 |  1030.911 ms |    251.69 us/img | launch overhead   0.2% |  64.42 GB | attention.core 32% (memory-bound), other 20% (memory-bound), norm 14% (memory-bound)
+  bs   8192 | OOM -> stop
+
+===== vit_small_patch16_224.augreg_in21k_ft_in1k =====
+  bs      1 |     0.817 ms |    816.78 us/img | launch overhead  63.9% |   0.09 GB | attention.core 44% (latency-bound), mlp.fc2 11% (latency-bound), norm 10% (latency-bound)
+  bs      2 |     0.850 ms |    425.25 us/img | launch overhead  71.0% |   0.10 GB | attention.core 44% (latency-bound), mlp.fc2 11% (memory-bound), norm 10% (latency-bound)
+  bs      4 |     0.937 ms |    234.35 us/img | launch overhead  67.8% |   0.11 GB | attention.core 40% (latency-bound), mlp.fc2 11% (memory-bound), norm 10% (latency-bound)
+  bs      8 |     1.228 ms |    153.49 us/img | launch overhead  58.1% |   0.12 GB | attention.core 40% (latency-bound), mlp.fc2 10% (memory-bound), norm 10% (memory-bound)
+  bs     16 |     1.978 ms |    123.62 us/img | launch overhead  32.9% |   0.16 GB | attention.core 36% (latency-bound), norm 11% (memory-bound), mlp.fc1 10% (memory-bound)
+  bs     32 |     3.813 ms |    119.15 us/img | launch overhead   3.0% |   0.22 GB | attention.core 37% (latency-bound), mlp.fc1 11% (memory-bound), mlp.act 10% (memory-bound)
+  bs     64 |     7.679 ms |    119.98 us/img | launch overhead   0.8% |   0.36 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), mlp.fc1 10% (memory-bound)
+  bs    128 |    15.272 ms |    119.31 us/img | launch overhead   0.2% |   0.63 GB | attention.core 35% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs    256 |    30.034 ms |    117.32 us/img | launch overhead   0.1% |   1.17 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs    512 |    58.997 ms |    115.23 us/img | launch overhead   0.7% |   2.26 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs   1024 |   117.683 ms |    114.92 us/img | launch overhead   0.0% |   4.42 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs   2048 |   235.095 ms |    114.79 us/img | launch overhead   0.0% |   8.76 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs   4096 |   470.855 ms |    114.95 us/img | launch overhead   0.0% |  17.43 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs   8192 |   939.982 ms |    114.74 us/img | launch overhead   0.1% |  34.77 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs  16384 |  1895.690 ms |    115.70 us/img | launch overhead   0.0% |  69.45 GB | attention.core 36% (latency-bound), mlp.act 12% (memory-bound), norm 10% (memory-bound)
+  bs  32768 | OOM -> stop
+
+===== vit_base_patch16_224.augreg_in1k =====
+  bs      1 |     1.056 ms |   1056.45 us/img | launch overhead  51.8% |   0.35 GB | attention.core 35% (latency-bound), mlp.fc2 17% (memory-bound), mlp.fc1 11% (memory-bound)
+  bs      2 |     1.136 ms |    568.02 us/img | launch overhead  60.0% |   0.36 GB | attention.core 33% (latency-bound), mlp.fc2 15% (memory-bound), mlp.fc1 12% (memory-bound)
+  bs      4 |     1.501 ms |    375.13 us/img | launch overhead  46.8% |   0.38 GB | attention.core 33% (latency-bound), mlp.fc2 13% (memory-bound), mlp.fc1 12% (memory-bound)
+  bs      8 |     2.362 ms |    295.28 us/img | launch overhead  17.1% |   0.41 GB | attention.core 32% (latency-bound), mlp.fc1 14% (memory-bound), mlp.fc2 14% (memory-bound)
+  bs     16 |     4.519 ms |    282.42 us/img | launch overhead   2.3% |   0.47 GB | attention.core 34% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs     32 |     8.869 ms |    277.14 us/img | launch overhead   0.9% |   0.60 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs     64 |    17.728 ms |    277.00 us/img | launch overhead   0.7% |   0.85 GB | attention.core 32% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs    128 |    34.800 ms |    271.88 us/img | launch overhead   0.6% |   1.35 GB | attention.core 32% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs    256 |    68.763 ms |    268.60 us/img | launch overhead   0.1% |   2.36 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs    512 |   137.135 ms |    267.84 us/img | launch overhead   0.2% |   4.37 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   1024 |   272.445 ms |    266.06 us/img | launch overhead   0.2% |   8.40 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   2048 |   545.291 ms |    266.26 us/img | launch overhead   0.0% |  16.45 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   4096 |  1094.965 ms |    267.33 us/img | launch overhead   0.0% |  32.56 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   8192 |  2208.716 ms |    269.62 us/img | launch overhead   0.0% |  64.77 GB | attention.core 33% (latency-bound), mlp.fc1 13% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs  16384 | OOM -> stop
+
+===== vit_base_patch16_224.augreg2_in21k_ft_in1k =====
+  bs      1 |     1.054 ms |   1053.89 us/img | launch overhead  53.6% |   0.35 GB | attention.core 35% (latency-bound), mlp.fc2 17% (memory-bound), mlp.fc1 11% (memory-bound)
+  bs      2 |     1.136 ms |    568.16 us/img | launch overhead  61.2% |   0.36 GB | attention.core 33% (latency-bound), mlp.fc2 15% (memory-bound), mlp.fc1 12% (memory-bound)
+  bs      4 |     1.499 ms |    374.73 us/img | launch overhead  48.4% |   0.38 GB | attention.core 33% (latency-bound), mlp.fc2 13% (memory-bound), mlp.fc1 12% (memory-bound)
+  bs      8 |     2.366 ms |    295.69 us/img | launch overhead  19.7% |   0.41 GB | attention.core 32% (latency-bound), mlp.fc1 14% (memory-bound), mlp.fc2 13% (memory-bound)
+  bs     16 |     4.507 ms |    281.69 us/img | launch overhead   2.8% |   0.47 GB | attention.core 34% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs     32 |     8.861 ms |    276.91 us/img | launch overhead   1.1% |   0.60 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs     64 |    17.727 ms |    276.98 us/img | launch overhead   0.7% |   0.85 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs    128 |    34.906 ms |    272.70 us/img | launch overhead   0.2% |   1.35 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs    256 |    68.721 ms |    268.44 us/img | launch overhead   0.0% |   2.36 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs    512 |   137.208 ms |    267.98 us/img | launch overhead   0.3% |   4.37 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   1024 |   273.021 ms |    266.62 us/img | launch overhead   0.0% |   8.40 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   2048 |   547.456 ms |    267.31 us/img | launch overhead   0.0% |  16.45 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   4096 |  1095.871 ms |    267.55 us/img | launch overhead   0.0% |  32.56 GB | attention.core 33% (latency-bound), mlp.fc1 14% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs   8192 |  2208.186 ms |    269.55 us/img | launch overhead   0.1% |  64.77 GB | attention.core 33% (latency-bound), mlp.fc1 13% (compute-bound), mlp.fc2 12% (compute-bound)
+  bs  16384 | OOM -> stop
+
+results: /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/results/v2.2_results/profile_1562583
+=== JOB_STATISTICS ===
+=== current date     : Sun Dec  6 20:45:53 CET 2026
+= Job-ID             : 1562583 on helma
+= Job-Name           : vision-profile
+= Job-Command        : /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/script_v2.2/run_profile.sbatch
+= Initial workdir    : /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/script_v2.2
+= Queue/Partition    : h100
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 06:00:00
+= Elapsed runtime    : 00:20:40
+= Total RAM usage    : 6.6 GiB of assigned 175 GiB (3.8%)
+= Node list          : h13-21
+= Subm/Elig/Start/End: 2026-12-06T17:14:37 / 2026-12-06T20:22:50 / 2026-12-06T20:25:12 / 2026-12-06T20:45:52
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              23.5G   104.9G   209.7G        N/A     305      300K     400K        N/A    
+    /hnvme                 23.3G     0.0K     0.0K        N/A     930       61K      81K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:C6:00.0, 2062101, 0 %, 0 %, 518 MiB, 1387 ms
+NVIDIA H100, 00000000:C6:00.0, 2062391, 0 %, 0 %, 518 MiB, 1173 ms
+NVIDIA H100, 00000000:C6:00.0, 2062646, 79 %, 65 %, 95294 MiB, 195579 ms
+NVIDIA H100, 00000000:C6:00.0, 2063066, 83 %, 35 %, 95292 MiB, 196230 ms
+NVIDIA H100, 00000000:C6:00.0, 2063647, 76 %, 56 %, 95298 MiB, 154502 ms
+NVIDIA H100, 00000000:C6:00.0, 2063844, 80 %, 60 %, 95308 MiB, 117143 ms
+NVIDIA H100, 00000000:C6:00.0, 2064407, 88 %, 50 %, 95304 MiB, 176886 ms
+NVIDIA H100, 00000000:C6:00.0, 2064631, 89 %, 49 %, 95298 MiB, 188457 ms
+NVIDIA H100, 00000000:C6:00.0, 2065221, 90 %, 50 %, 95298 MiB, 187325 ms

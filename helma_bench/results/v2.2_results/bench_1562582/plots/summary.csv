@@ -1,0 +1,8 @@
+model,largest_batch,next_batch_fails_with,J_per_img_bs1,lowest_J_per_img,at_batch,max_img_per_s
+ResNet-50,4096,OOM,0.2686,0.1554,16,3131.0
+ConvNeXt-T,2048,OOM,0.2396,0.1537,8,3152.4
+EfficientNetV2-S,2048,OOM,0.4727,0.3136,8,1538.8
+Swin-T,4096,OOM,0.2328,0.119,16,4193.3
+ViT-S/16,16384,OOM,0.1908,0.0568,8192,8757.8
+ViT-B/16 (IN-1k pretr.),8192,OOM,0.3954,0.1316,4096,3769.1
+ViT-B/16 (IN-21k pretr.),8192,OOM,0.3943,0.1315,2048,3770.2
