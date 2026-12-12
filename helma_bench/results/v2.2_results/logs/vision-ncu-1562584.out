@@ -1,0 +1,128 @@
+### Starting TaskPrologue of job 1562584 on h12-03 at Sun Dec  6 08:46:26 PM CET 2026
+Running on cores 64-95 with governor performance
+Sun Dec  6 20:46:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:C6:00.0 Off |                    0 |
+| N/A   43C    P0             71W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+Sun Dec  6 20:46:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:C6:00.0 Off |                    0 |
+| N/A   43C    P0             71W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+ncu: /usr/local/bin/ncu (Version 2026.3.1.0 (build 38829034) (public-release)) - GPU counters readable
+  tensor-core metrics found: ['tensor_all_pct', 'tensor_op_dmma_pct', 'tensor_op_hmma_pct', 'tensor_op_hmma_type_hmma_hgmma_qgmma_pct', 'tensor_op_imma_pct', 'tensor_type_hmma_hgmma_qgmma_imma_igmma_bmma_bgmma_pct']
+  55 of 213 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[1/16] resnet50.a1_in1k bs 1: 213 kernels, 136 s
+  11 of 239 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[2/16] resnet50.a1_in1k bs 256: 239 kernels, 170 s
+  3 of 163 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[3/16] convnext_tiny.in12k_ft_in1k bs 1: 163 kernels, 96 s
+  1 of 165 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[4/16] convnext_tiny.in12k_ft_in1k bs 256: 165 kernels, 118 s
+  13 of 602 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[5/16] tf_efficientnetv2_s.in21k_ft_in1k bs 1: 602 kernels, 450 s
+  32 of 620 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[6/16] tf_efficientnetv2_s.in21k_ft_in1k bs 8: 620 kernels, 463 s
+  21 of 623 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[7/16] tf_efficientnetv2_s.in21k_ft_in1k bs 16: 623 kernels, 473 s
+  26 of 623 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[8/16] tf_efficientnetv2_s.in21k_ft_in1k bs 32: 623 kernels, 478 s
+  105 of 605 kernels only in the memory run (cuDNN chose differently): their compute metrics are empty
+[9/16] tf_efficientnetv2_s.in21k_ft_in1k bs 64: 605 kernels, 471 s
+[10/16] tf_efficientnetv2_s.in21k_ft_in1k bs 256: 601 kernels, 534 s
+[11/16] swin_tiny_patch4_window7_224.ms_in1k bs 1: 297 kernels, 117 s
+[12/16] swin_tiny_patch4_window7_224.ms_in1k bs 256: 303 kernels, 138 s
+[13/16] vit_small_patch16_224.augreg_in21k_ft_in1k bs 1: 126 kernels, 56 s
+[14/16] vit_small_patch16_224.augreg_in21k_ft_in1k bs 256: 126 kernels, 59 s
+[15/16] vit_base_patch16_224.augreg_in1k bs 1: 126 kernels, 56 s
+[16/16] vit_base_patch16_224.augreg_in1k bs 256: 126 kernels, 64 s
+
+results: /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/results/v2.2_results/ncu_1562584/ncu_kernels.csv
+=== JOB_STATISTICS ===
+=== current date     : Sun Dec  6 21:51:21 CET 2026
+= Job-ID             : 1562584 on helma
+= Job-Name           : vision-ncu
+= Job-Command        : /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/script_v2.2/run_ncu.sbatch
+= Initial workdir    : /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/script_v2.2
+= Queue/Partition    : h100
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 06:00:00
+= Elapsed runtime    : 01:05:07
+= Total RAM usage    : 6.7 GiB of assigned 175 GiB (3.8%)
+= Node list          : h12-03
+= Subm/Elig/Start/End: 2026-12-06T17:14:37 / 2026-12-06T20:45:58 / 2026-12-06T20:46:14 / 2026-12-06T21:51:21
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              23.5G   104.9G   209.7G        N/A     305      300K     400K        N/A    
+    /hnvme                 23.5G     0.0K     0.0K        N/A   1,000       61K      81K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:C6:00.0, 472195, 0 %, 0 %, 660 MiB, 3439 ms
+NVIDIA H100, 00000000:C6:00.0, 472261, 0 %, 0 %, 518 MiB, 1309 ms
+NVIDIA H100, 00000000:C6:00.0, 472283, 10 %, 0 %, 1168 MiB, 56881 ms
+NVIDIA H100, 00000000:C6:00.0, 473047, 8 %, 0 %, 1168 MiB, 61838 ms
+NVIDIA H100, 00000000:C6:00.0, 475100, 19 %, 5 %, 11302 MiB, 72616 ms
+NVIDIA H100, 00000000:C6:00.0, 475941, 19 %, 5 %, 11306 MiB, 81593 ms
+NVIDIA H100, 00000000:C6:00.0, 478593, 8 %, 0 %, 1164 MiB, 37961 ms
+NVIDIA H100, 00000000:C6:00.0, 479227, 8 %, 0 %, 1164 MiB, 42768 ms
+NVIDIA H100, 00000000:C6:00.0, 480823, 22 %, 6 %, 13838 MiB, 48502 ms
+NVIDIA H100, 00000000:C6:00.0, 481474, 22 %, 6 %, 13834 MiB, 54457 ms
+NVIDIA H100, 00000000:C6:00.0, 483106, 12 %, 0 %, 1106 MiB, 207729 ms
+NVIDIA H100, 00000000:C6:00.0, 485537, 11 %, 0 %, 1106 MiB, 226018 ms
+NVIDIA H100, 00000000:C6:00.0, 491587, 12 %, 0 %, 1508 MiB, 214064 ms
+NVIDIA H100, 00000000:C6:00.0, 494058, 11 %, 0 %, 1504 MiB, 232092 ms
+NVIDIA H100, 00000000:C6:00.0, 499902, 13 %, 0 %, 1978 MiB, 219398 ms
+NVIDIA H100, 00000000:C6:00.0, 502810, 12 %, 0 %, 1988 MiB, 235451 ms
+NVIDIA H100, 00000000:C6:00.0, 509042, 14 %, 0 %, 2908 MiB, 221541 ms
+NVIDIA H100, 00000000:C6:00.0, 511517, 13 %, 0 %, 2908 MiB, 241357 ms
+NVIDIA H100, 00000000:C6:00.0, 517774, 15 %, 1 %, 4744 MiB, 216944 ms
+NVIDIA H100, 00000000:C6:00.0, 519837, 14 %, 1 %, 4744 MiB, 237076 ms
+NVIDIA H100, 00000000:C6:00.0, 526082, 21 %, 4 %, 14908 MiB, 246640 ms
+NVIDIA H100, 00000000:C6:00.0, 528528, 19 %, 4 %, 14908 MiB, 270358 ms
+NVIDIA H100, 00000000:C6:00.0, 535015, 4 %, 0 %, 1230 MiB, 45904 ms
+NVIDIA H100, 00000000:C6:00.0, 536082, 5 %, 0 %, 1230 MiB, 54687 ms
+NVIDIA H100, 00000000:C6:00.0, 538938, 13 %, 4 %, 8860 MiB, 57304 ms
+NVIDIA H100, 00000000:C6:00.0, 540387, 12 %, 4 %, 8860 MiB, 65061 ms
+NVIDIA H100, 00000000:C6:00.0, 543314, 2 %, 0 %, 1014 MiB, 18273 ms
+NVIDIA H100, 00000000:C6:00.0, 543816, 1 %, 0 %, 1014 MiB, 22383 ms
+NVIDIA H100, 00000000:C6:00.0, 545056, 6 %, 1 %, 3250 MiB, 19635 ms
+NVIDIA H100, 00000000:C6:00.0, 545566, 6 %, 2 %, 3250 MiB, 24235 ms
+NVIDIA H100, 00000000:C6:00.0, 546821, 2 %, 0 %, 1526 MiB, 18522 ms
+NVIDIA H100, 00000000:C6:00.0, 547332, 1 %, 0 %, 1526 MiB, 22235 ms
+NVIDIA H100, 00000000:C6:00.0, 548583, 9 %, 3 %, 5638 MiB, 22839 ms
+NVIDIA H100, 00000000:C6:00.0, 549462, 11 %, 4 %, 5638 MiB, 25944 ms
