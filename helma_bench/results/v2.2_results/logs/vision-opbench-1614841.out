@@ -1,0 +1,500 @@
+### Starting TaskPrologue of job 1614841 on h14-05 at Sat Dec 12 02:40:03 AM CET 2026
+Running on cores 0-31 with governor performance
+Sat Dec 12 02:40:03 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:06:00.0 Off |                    0 |
+| N/A   41C    P0             70W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+Sat Dec 12 02:40:03 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.13             Driver Version: 595.112.13     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:06:00.0 Off |                    0 |
+| N/A   41C    P0             70W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+device NVIDIA H100 | idle 71 W | batch 256 | out /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/results/v2.2_results/opbench_1614841
+
+=== resnet50.a1_in1k: recording one forward pass
+  54 distinct ops
+  resnet50/op000 x1   aten.conv2d.default                   4505.8 us  2316.743 mJ   485 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op001 x1   aten.batch_norm.default               1409.7 us   583.814 mJ   405 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op002 x1   aten.relu_.default                    1280.5 us   506.213 mJ   382 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op003 x1   aten.max_pool2d.default               1460.9 us   738.059 mJ   493 W | at::native::max_pool_forward_nchw<float, int>
+  resnet50/op004 x1   aten.conv2d.default                    322.7 us   163.473 mJ   490 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>
+  resnet50/op005 x6   aten.batch_norm.default                359.0 us   150.241 mJ   400 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op006 x6   aten.relu_.default                     323.3 us   127.477 mJ   380 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op007 x3   aten.conv2d.default                   1146.1 us   577.946 mJ   490 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op008 x4   aten.conv2d.default                    876.3 us   443.195 mJ   488 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x4_nn_align4>
+  resnet50/op009 x4   aten.batch_norm.default               1421.5 us   599.166 mJ   408 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op010 x3   aten.add_.Tensor                      1860.3 us   798.893 mJ   416 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  resnet50/op011 x3   aten.relu_.default                    1281.0 us   509.398 mJ   386 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op012 x2   aten.conv2d.default                    780.3 us   394.793 mJ   490 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x64x32_war
+  resnet50/op013 x1   aten.conv2d.default                    949.0 us   482.347 mJ   496 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>
+  resnet50/op014 x1   aten.batch_norm.default                713.2 us   300.308 mJ   408 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op015 x1   aten.relu_.default                     642.5 us   255.264 mJ   388 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op016 x1   aten.conv2d.default                   1258.4 us   634.062 mJ   490 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op017 x7   aten.batch_norm.default                187.5 us    82.410 mJ   422 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op018 x7   aten.relu_.default                     163.9 us    63.912 mJ   378 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op019 x4   aten.conv2d.default                    454.2 us   230.234 mJ   491 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x256x32_war
+  resnet50/op020 x5   aten.batch_norm.default                742.2 us   333.008 mJ   438 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op021 x1   aten.conv2d.default                   2012.5 us  1017.223 mJ   482 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op022 x4   aten.add_.Tensor                       931.3 us   401.973 mJ   418 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  resnet50/op023 x4   aten.relu_.default                     642.4 us   255.137 mJ   382 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op024 x3   aten.conv2d.default                    414.8 us   209.877 mJ   486 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_wa
+  resnet50/op025 x3   aten.conv2d.default                    638.9 us   325.008 mJ   491 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op026 x1   aten.conv2d.default                    536.0 us   273.171 mJ   498 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_wa
+  resnet50/op027 x1   aten.batch_norm.default                371.8 us   166.461 mJ   434 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op028 x1   aten.relu_.default                     323.3 us   127.392 mJ   379 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op029 x1   aten.conv2d.default                    709.0 us   357.417 mJ   488 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op030 x11  aten.batch_norm.default                 93.8 us    43.653 mJ   449 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op031 x11  aten.relu_.default                      83.8 us    32.400 mJ   373 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op032 x6   aten.conv2d.default                    370.6 us   181.226 mJ   486 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x128x32_war
+  resnet50/op033 x7   aten.batch_norm.default                362.4 us   173.135 mJ   460 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op034 x1   aten.conv2d.default                   1237.8 us   624.020 mJ   487 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op035 x6   aten.add_.Tensor                       467.1 us   200.274 mJ   416 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  resnet50/op036 x6   aten.relu_.default                     323.3 us   127.785 mJ   385 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op037 x5   aten.conv2d.default                    259.4 us   128.643 mJ   498 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x256x32_war
+  resnet50/op038 x5   aten.conv2d.default                    466.8 us   235.473 mJ   491 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op039 x1   aten.conv2d.default                    425.5 us   213.335 mJ   492 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x256x32_war
+  resnet50/op040 x1   aten.batch_norm.default                183.0 us    87.204 mJ   461 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op041 x1   aten.relu_.default                     163.8 us    64.508 mJ   383 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op042 x1   aten.conv2d.default                    533.2 us   271.533 mJ   496 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op043 x5   aten.batch_norm.default                 81.0 us    30.075 mJ   354 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op044 x5   aten.relu_.default                      43.6 us    16.377 mJ   359 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op045 x3   aten.conv2d.default                    386.6 us   195.863 mJ   490 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op046 x4   aten.batch_norm.default                317.2 us   119.671 mJ   365 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  resnet50/op047 x1   aten.conv2d.default                    762.7 us   386.071 mJ   490 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op048 x3   aten.add_.Tensor                       235.2 us   100.447 mJ   414 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  resnet50/op049 x3   aten.relu_.default                     163.8 us    64.073 mJ   379 W | at::native::vectorized_elementwise_kernel<4, at::native::launch_clamp_
+  resnet50/op050 x2   aten.conv2d.default                    366.6 us   185.553 mJ   490 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op051 x2   aten.conv2d.default                    418.2 us   213.835 mJ   491 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  resnet50/op052 x1   aten.adaptive_avg_pool2d.default       129.2 us    65.362 mJ   484 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  resnet50/op053 x1   aten.linear.default                     10.2 us     5.473 mJ   490 W | nvjet_sm90_sss_tf32_64x32_32x16_1x2_h_bz_bias_TNT
+  closure: sum of ops 0.1534 J/img vs whole model 0.1600 J/img | 335.9 vs 327.3 us/img
+
+=== convnext_tiny.in12k_ft_in1k: recording one forward pass
+  36 distinct ops
+  convnext_tiny/op000 x1   aten.conv2d.default                   2138.8 us  1099.526 mJ   490 W | Memset  | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  convnext_tiny/op001 x1   aten.layer_norm.default               2754.2 us  1273.899 mJ   447 W | at::native::vectorized_layer_norm_kernel<float, float, false> | at::na
+  convnext_tiny/op002 x3   aten.conv2d.default                   2819.6 us  1283.888 mJ   441 W | conv2d_c1_k1_nhwc | at::native::elementwise_kernel<128, 2, at::native:
+  convnext_tiny/op003 x4   aten.layer_norm.default               2091.7 us   858.893 mJ   398 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  convnext_tiny/op004 x3   aten.linear.default                   1326.8 us   671.700 mJ   491 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  convnext_tiny/op005 x3   aten.gelu.default                     1898.3 us   957.639 mJ   491 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  convnext_tiny/op006 x3   aten.linear.default                   1241.8 us   624.899 mJ   488 W | Memset  | nvjet_sm90_sss_tf32_96x384_32x3_1x2_h_bz_coopA_bias_TNN
+  convnext_tiny/op007 x3   aten.mul.Tensor                        519.3 us   262.420 mJ   486 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  convnext_tiny/op008 x3   aten.add.Tensor                        699.8 us   299.572 mJ   413 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  convnext_tiny/op009 x1   aten.conv2d.default                    648.2 us   328.057 mJ   486 W | Memset  | sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nh
+  convnext_tiny/op010 x3   aten.conv2d.default                   1430.3 us   677.814 mJ   459 W | conv2d_c1_k1_nhwc | at::native::elementwise_kernel<128, 2, at::native:
+  convnext_tiny/op011 x4   aten.layer_norm.default                579.8 us   293.246 mJ   489 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  convnext_tiny/op012 x3   aten.linear.default                    672.5 us   340.625 mJ   494 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  convnext_tiny/op013 x3   aten.gelu.default                      951.6 us   480.572 mJ   490 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  convnext_tiny/op014 x3   aten.linear.default                    631.1 us   321.156 mJ   493 W | Memset  | nvjet_sm90_sss_tf32_192x128_32x5_1x2_h_bz_coopB_bias_TNT
+  convnext_tiny/op015 x3   aten.mul.Tensor                        261.9 us   132.618 mJ   491 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  convnext_tiny/op016 x3   aten.add.Tensor                        350.9 us   150.405 mJ   412 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  convnext_tiny/op017 x1   aten.conv2d.default                    353.5 us   180.923 mJ   487 W | Memset  | sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nh
+  convnext_tiny/op018 x9   aten.conv2d.default                    735.6 us   349.525 mJ   460 W | conv2d_c1_k1_nhwc | at::native::elementwise_kernel<128, 2, at::native:
+  convnext_tiny/op019 x10  aten.layer_norm.default                184.4 us    91.912 mJ   491 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  convnext_tiny/op020 x9   aten.linear.default                    442.3 us   222.300 mJ   495 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  convnext_tiny/op021 x9   aten.gelu.default                      478.2 us   239.863 mJ   486 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  convnext_tiny/op022 x9   aten.linear.default                    390.1 us   198.483 mJ   493 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  convnext_tiny/op023 x9   aten.mul.Tensor                        132.8 us    66.283 mJ   483 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  convnext_tiny/op024 x9   aten.add.Tensor                        177.0 us    75.100 mJ   408 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  convnext_tiny/op025 x1   aten.conv2d.default                    243.8 us   124.986 mJ   485 W | Memset  | sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_nhwckrsc_nh
+  convnext_tiny/op026 x3   aten.conv2d.default                    451.4 us   206.494 mJ   443 W | conv2d_c1_k1_nhwc | at::native::elementwise_kernel<128, 2, at::native:
+  convnext_tiny/op027 x3   aten.layer_norm.default                 73.4 us    37.015 mJ   492 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  convnext_tiny/op028 x3   aten.linear.default                    371.9 us   186.362 mJ   492 W | Memset  | nvjet_sm90_sss_tf32_128x256_32x4_2x1_v_bz_coopA_bias_TNN
+  convnext_tiny/op029 x3   aten.gelu.default                      241.6 us   120.351 mJ   483 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  convnext_tiny/op030 x3   aten.linear.default                    352.2 us   176.930 mJ   491 W | Memset  | nvjet_sm90_sss_tf32_128x192_32x5_2x1_v_bz_coopB_bias_TNN
+  convnext_tiny/op031 x3   aten.mul.Tensor                         68.5 us    33.580 mJ   473 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  convnext_tiny/op032 x3   aten.add.Tensor                         90.6 us    37.886 mJ   402 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  convnext_tiny/op033 x1   aten.adaptive_avg_pool2d.default        34.4 us    14.037 mJ   392 W | at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::nati
+  convnext_tiny/op034 x1   aten.layer_norm.default                  4.5 us     1.039 mJ   206 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  convnext_tiny/op035 x1   aten.linear.default                      5.7 us     2.988 mJ   471 W | nvjet_sm90_sss_tf32_64x32_32x16_1x2_h_bz_bias_TNT
+  closure: sum of ops 0.1559 J/img vs whole model 0.1575 J/img | 325.3 vs 322.0 us/img
+
+=== tf_efficientnetv2_s.in21k_ft_in1k: recording one forward pass
+  101 distinct ops
+  tf_efficientnetv2_s/op000 x1   aten.pad.default                       687.8 us   310.706 mJ   440 W | at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<f
+  tf_efficientnetv2_s/op001 x1   aten.conv2d.default                   1388.8 us   698.451 mJ   494 W | implicit_convolve_sgemm<float, float, int, 1024, 5, 5, 3, 3, 3, 1, fal
+  tf_efficientnetv2_s/op002 x3   aten.batch_norm.default                946.6 us   385.366 mJ   395 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op003 x3   aten.silu_.default                     854.8 us   356.399 mJ   407 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op004 x2   aten.conv2d.default                   3342.1 us  1692.461 mJ   491 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  tf_efficientnetv2_s/op005 x2   aten.add.Tensor                       1241.6 us   524.975 mJ   410 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  tf_efficientnetv2_s/op006 x1   aten.pad.default                      1411.5 us   634.473 mJ   437 W | at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<f
+  tf_efficientnetv2_s/op007 x1   aten.conv2d.default                   2239.8 us  1145.219 mJ   493 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  tf_efficientnetv2_s/op008 x1   aten.batch_norm.default                937.2 us   396.252 mJ   407 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op009 x1   aten.silu_.default                     854.9 us   357.321 mJ   408 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op010 x1   aten.conv2d.default                    618.5 us   313.410 mJ   491 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>
+  tf_efficientnetv2_s/op011 x4   aten.batch_norm.default                471.2 us   198.823 mJ   409 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op012 x3   aten.conv2d.default                   3842.1 us  1982.429 mJ   492 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  tf_efficientnetv2_s/op013 x3   aten.batch_norm.default               1868.7 us   778.664 mJ   403 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op014 x3   aten.silu_.default                    1705.1 us   704.170 mJ   399 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op015 x3   aten.conv2d.default                   1034.9 us   522.032 mJ   490 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>
+  tf_efficientnetv2_s/op016 x3   aten.add.Tensor                        622.5 us   266.586 mJ   414 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  tf_efficientnetv2_s/op017 x1   aten.pad.default                       758.0 us   334.232 mJ   427 W | at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<f
+  tf_efficientnetv2_s/op018 x1   aten.conv2d.default                   1349.0 us   675.073 mJ   490 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  tf_efficientnetv2_s/op019 x1   aten.batch_norm.default                475.8 us   202.711 mJ   415 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op020 x1   aten.silu_.default                     429.9 us   176.609 mJ   399 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op021 x1   aten.conv2d.default                    280.8 us   142.617 mJ   494 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>
+  tf_efficientnetv2_s/op022 x4   aten.batch_norm.default                161.5 us    68.622 mJ   411 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op023 x3   aten.conv2d.default                   1286.1 us   658.676 mJ   485 W | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, float, fals
+  tf_efficientnetv2_s/op024 x4   aten.batch_norm.default                632.9 us   272.129 mJ   411 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op025 x4   aten.silu_.default                     571.7 us   236.167 mJ   398 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op026 x3   aten.conv2d.default                    354.6 us   179.467 mJ   487 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x64_16x4_nn_align4>
+  tf_efficientnetv2_s/op027 x3   aten.add.Tensor                        209.2 us    89.427 mJ   417 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  tf_efficientnetv2_s/op028 x1   aten.conv2d.default                    384.5 us   194.957 mJ   491 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>
+  tf_efficientnetv2_s/op029 x1   aten.pad.default                      1098.6 us   468.344 mJ   413 W | at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<f
+  tf_efficientnetv2_s/op030 x1   aten.conv2d.default                    494.9 us   250.139 mJ   481 W | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  tf_efficientnetv2_s/op031 x1   aten.batch_norm.default                160.4 us    72.567 mJ   432 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op032 x1   aten.silu_.default                     146.7 us    59.750 mJ   394 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op033 x1   aten.mean.dim                           75.3 us    33.807 mJ   434 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op034 x1   aten.conv2d.default                      4.5 us     0.885 mJ   162 W | nvjet_sm90_sss_tf32_64x8_32x16_1x4_h_bz_TNT | at::native::elementwise_
+  tf_efficientnetv2_s/op035 x1   aten.silu_.default                       2.4 us     0.388 mJ   138 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op036 x1   aten.conv2d.default                      4.4 us     0.958 mJ   181 W | nvjet_sm90_sss_tf32_64x8_32x16_1x2_h_bz_TNT | at::native::elementwise_
+  tf_efficientnetv2_s/op037 x1   aten.sigmoid.default                     1.7 us     0.336 mJ   157 W | at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kerne
+  tf_efficientnetv2_s/op038 x1   aten.mul.Tensor                        159.9 us    78.226 mJ   473 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  tf_efficientnetv2_s/op039 x1   aten.conv2d.default                    117.2 us    59.748 mJ   494 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>
+  tf_efficientnetv2_s/op040 x6   aten.batch_norm.default                 82.3 us    36.447 mJ   427 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op041 x5   aten.conv2d.default                    203.3 us   103.145 mJ   490 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x256x32_war
+  tf_efficientnetv2_s/op042 x10  aten.batch_norm.default                316.4 us   144.882 mJ   443 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op043 x10  aten.silu_.default                     288.2 us   119.603 mJ   405 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op044 x5   aten.conv2d.default                    744.3 us   381.410 mJ   496 W | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  tf_efficientnetv2_s/op045 x5   aten.mean.dim                          143.7 us    66.931 mJ   451 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op046 x5   aten.conv2d.default                      5.4 us     1.103 mJ   171 W | nvjet_sm90_sss_tf32_64x8_32x16_1x4_h_bz_TNT | at::native::elementwise_
+  tf_efficientnetv2_s/op047 x6   aten.silu_.default                       2.4 us     0.395 mJ   138 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op048 x5   aten.conv2d.default                      4.3 us     1.004 mJ   191 W | nvjet_sm90_sss_tf32_64x16_32x16_1x2_h_bz_TNT | at::native::elementwise
+  tf_efficientnetv2_s/op049 x5   aten.sigmoid.default                     1.8 us     0.389 mJ   176 W | at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kerne
+  tf_efficientnetv2_s/op050 x5   aten.mul.Tensor                        315.9 us   157.104 mJ   482 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  tf_efficientnetv2_s/op051 x5   aten.conv2d.default                    198.0 us   100.928 mJ   493 W | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_32x3_nn_align4>
+  tf_efficientnetv2_s/op052 x5   aten.add.Tensor                        106.4 us    44.782 mJ   405 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  tf_efficientnetv2_s/op053 x1   aten.conv2d.default                    283.5 us   143.733 mJ   487 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x256x32_war
+  tf_efficientnetv2_s/op054 x2   aten.batch_norm.default                472.6 us   219.079 mJ   450 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op055 x2   aten.silu_.default                     430.0 us   180.212 mJ   406 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op056 x1   aten.conv2d.default                   1112.7 us   571.313 mJ   494 W | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  tf_efficientnetv2_s/op057 x1   aten.mean.dim                          211.8 us   100.393 mJ   462 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op058 x1   aten.conv2d.default                      6.7 us     1.407 mJ   183 W | nvjet_sm90_sss_tf32_64x8_32x16_1x4_h_bz_TNT | at::native::elementwise_
+  tf_efficientnetv2_s/op059 x1   aten.conv2d.default                      4.5 us     1.122 mJ   209 W | nvjet_sm90_sss_tf32_64x24_32x16_2x1_v_bz_TNT | at::native::elementwise
+  tf_efficientnetv2_s/op060 x1   aten.sigmoid.default                     2.4 us     0.571 mJ   199 W | at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kerne
+  tf_efficientnetv2_s/op061 x1   aten.mul.Tensor                        472.5 us   234.960 mJ   482 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  tf_efficientnetv2_s/op062 x1   aten.conv2d.default                    367.3 us   184.918 mJ   490 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_wa
+  tf_efficientnetv2_s/op063 x9   aten.batch_norm.default                101.8 us    44.906 mJ   426 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op064 x9   aten.conv2d.default                    358.9 us   182.457 mJ   485 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x256x32_war
+  tf_efficientnetv2_s/op065 x17  aten.batch_norm.default                589.8 us   267.197 mJ   437 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op066 x17  aten.silu_.default                     536.2 us   220.001 mJ   396 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op067 x8   aten.conv2d.default                   1394.1 us   710.842 mJ   495 W | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  tf_efficientnetv2_s/op068 x8   aten.mean.dim                          262.9 us   124.148 mJ   458 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op069 x9   aten.conv2d.default                      7.2 us     1.581 mJ   191 W | nvjet_sm90_sss_tf32_8x64_32x16_4x2_h_bz_TNN | at::native::elementwise_
+  tf_efficientnetv2_s/op070 x9   aten.silu_.default                       2.4 us     0.400 mJ   140 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op071 x9   aten.conv2d.default                      4.7 us     1.280 mJ   229 W | nvjet_sm90_sss_tf32_64x32_32x16_1x4_h_bz_TNT | at::native::elementwise
+  tf_efficientnetv2_s/op072 x9   aten.sigmoid.default                     2.5 us     0.636 mJ   216 W | at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kerne
+  tf_efficientnetv2_s/op073 x8   aten.mul.Tensor                        589.4 us   295.766 mJ   487 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  tf_efficientnetv2_s/op074 x8   aten.conv2d.default                    457.8 us   230.324 mJ   489 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize128x128x32_wa
+  tf_efficientnetv2_s/op075 x8   aten.add.Tensor                        132.0 us    55.281 mJ   405 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  tf_efficientnetv2_s/op076 x1   aten.pad.default                      1072.7 us   452.238 mJ   410 W | at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<f
+  tf_efficientnetv2_s/op077 x1   aten.conv2d.default                    510.3 us   259.610 mJ   487 W | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  tf_efficientnetv2_s/op078 x1   aten.batch_norm.default                158.1 us    72.409 mJ   443 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op079 x1   aten.silu_.default                     137.9 us    55.434 mJ   389 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op080 x1   aten.mean.dim                           98.7 us    44.631 mJ   437 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op081 x1   aten.mul.Tensor                        150.2 us    73.609 mJ   475 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  tf_efficientnetv2_s/op082 x1   aten.conv2d.default                    138.1 us    68.136 mJ   490 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x128x32_war
+  tf_efficientnetv2_s/op083 x15  aten.batch_norm.default                 45.0 us    19.757 mJ   422 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op084 x14  aten.conv2d.default                    252.9 us   128.682 mJ   488 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x128x32_war
+  tf_efficientnetv2_s/op085 x28  aten.batch_norm.default                250.2 us   116.206 mJ   450 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op086 x28  aten.silu_.default                     217.3 us    88.718 mJ   396 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op087 x14  aten.conv2d.default                    533.5 us   275.910 mJ   489 W | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  tf_efficientnetv2_s/op088 x14  aten.mean.dim                          155.7 us    71.297 mJ   443 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op089 x14  aten.conv2d.default                      9.5 us     2.063 mJ   183 W | nvjet_sm90_sss_tf32_32x64_32x16_2x4_h_bz_splitK_TNN | cublasLt::splitK
+  tf_efficientnetv2_s/op090 x14  aten.silu_.default                       2.4 us     0.405 mJ   142 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op091 x14  aten.conv2d.default                      5.1 us     1.557 mJ   257 W | nvjet_sm90_sss_tf32_48x64_32x15_2x1_v_bz_TNN | at::native::elementwise
+  tf_efficientnetv2_s/op092 x14  aten.sigmoid.default                     2.8 us     0.804 mJ   246 W | at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kerne
+  tf_efficientnetv2_s/op093 x14  aten.mul.Tensor                        238.2 us   119.053 mJ   484 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  tf_efficientnetv2_s/op094 x14  aten.conv2d.default                    209.3 us   105.430 mJ   491 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x128x32_war
+  tf_efficientnetv2_s/op095 x14  aten.add.Tensor                         55.2 us    22.437 mJ   392 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  tf_efficientnetv2_s/op096 x1   aten.conv2d.default                    217.7 us   107.159 mJ   484 W | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x128x32_war
+  tf_efficientnetv2_s/op097 x1   aten.batch_norm.default                209.1 us    96.280 mJ   446 W | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  tf_efficientnetv2_s/op098 x1   aten.silu_.default                     182.0 us    73.829 mJ   393 W | at::native::vectorized_elementwise_kernel<4, at::native::silu_kernel(a
+  tf_efficientnetv2_s/op099 x1   aten.adaptive_avg_pool2d.default       130.1 us    59.521 mJ   442 W | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::nati
+  tf_efficientnetv2_s/op100 x1   aten.linear.default                      7.3 us     3.978 mJ   485 W | nvjet_sm90_sss_tf32_64x32_32x16_1x2_h_bz_bias_TNT
+  closure: sum of ops 0.3140 J/img vs whole model 0.3259 J/img | 670.4 vs 656.6 us/img
+
+=== swin_tiny_patch4_window7_224.ms_in1k: recording one forward pass
+  83 distinct ops
+  swin_tiny_patch4_window7_224/op000 x1   aten.conv2d.default                   1298.4 us   665.074 mJ   494 W | Memset  | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  swin_tiny_patch4_window7_224/op001 x1   aten.layer_norm.default               1667.2 us   767.865 mJ   449 W | at::native::vectorized_layer_norm_kernel<float, float, false> | at::na
+  swin_tiny_patch4_window7_224/op002 x2   aten.layer_norm.default               1266.1 us   516.887 mJ   394 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op003 x3   aten.pad.default                       288.6 us   121.025 mJ   406 W | Memcpy DtoD 
+  swin_tiny_patch4_window7_224/op004 x2   aten.linear.default                    688.5 us   347.726 mJ   489 W | Memset  | nvjet_sm90_sss_tf32_96x384_32x3_1x2_h_bz_coopA_bias_TNN
+  swin_tiny_patch4_window7_224/op005 x2   aten.mul.Tensor                        338.1 us   160.219 mJ   456 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op006 x2   aten.matmul.default                   1488.9 us   747.937 mJ   488 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op007 x2   aten.index.Tensor                        3.3 us     0.533 mJ   141 W | at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_ker
+  swin_tiny_patch4_window7_224/op008 x2   aten.add.Tensor                        482.1 us   243.164 mJ   492 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op009 x2   aten.softmax.int                       448.7 us   228.007 mJ   491 W | softmax_warp_forward<float, float, float, 6, false, false, 32>
+  swin_tiny_patch4_window7_224/op010 x2   aten.matmul.default                    992.4 us   499.386 mJ   489 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op011 x2   aten.linear.default                    311.1 us   156.426 mJ   487 W | Memset  | nvjet_sm90_sss_tf32_96x384_32x3_1x2_h_bz_coopA_bias_TNN
+  swin_tiny_patch4_window7_224/op012 x2   aten.add.Tensor                        424.1 us   180.704 mJ   413 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op013 x2   aten.layer_norm.default               1265.9 us   518.030 mJ   395 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op014 x2   aten.linear.default                    803.9 us   405.232 mJ   485 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op015 x2   aten.gelu.default                     1150.2 us   580.622 mJ   487 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  swin_tiny_patch4_window7_224/op016 x2   aten.linear.default                    755.3 us   380.546 mJ   485 W | Memset  | nvjet_sm90_sss_tf32_96x384_32x3_1x2_h_bz_coopA_bias_TNN
+  swin_tiny_patch4_window7_224/op017 x2   aten.add.Tensor                        424.2 us   181.001 mJ   413 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op018 x1   aten.roll.default                      766.2 us   388.302 mJ   490 W | at::native::roll_cuda_kernel<float> | at::native::roll_cuda_kernel<flo
+  swin_tiny_patch4_window7_224/op019 x1   aten.add.Tensor                        497.3 us   251.650 mJ   488 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op020 x1   aten.roll.default                      764.9 us   387.183 mJ   490 W | at::native::roll_cuda_kernel<float> | at::native::roll_cuda_kernel<flo
+  swin_tiny_patch4_window7_224/op021 x1   aten.layer_norm.default                436.0 us   220.646 mJ   491 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op022 x1   aten.linear.default                    234.1 us   119.786 mJ   492 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_TNN
+  swin_tiny_patch4_window7_224/op023 x2   aten.layer_norm.default                349.6 us   177.430 mJ   491 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op024 x3   aten.pad.default                       147.3 us    61.818 mJ   407 W | Memcpy DtoD 
+  swin_tiny_patch4_window7_224/op025 x2   aten.linear.default                    343.8 us   174.432 mJ   494 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op026 x2   aten.mul.Tensor                        163.6 us    79.088 mJ   468 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op027 x2   aten.matmul.default                    757.6 us   379.921 mJ   490 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op028 x2   aten.index.Tensor                        3.4 us     0.568 mJ   147 W | at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_ker
+  swin_tiny_patch4_window7_224/op029 x2   aten.add.Tensor                        242.9 us   122.715 mJ   489 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op030 x2   aten.softmax.int                       226.6 us   115.254 mJ   485 W | softmax_warp_forward<float, float, float, 6, false, false, 32>
+  swin_tiny_patch4_window7_224/op031 x2   aten.matmul.default                    497.0 us   254.091 mJ   485 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op032 x2   aten.linear.default                    161.1 us    81.420 mJ   487 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op033 x2   aten.add.Tensor                        213.5 us    91.615 mJ   417 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op034 x2   aten.layer_norm.default                351.8 us   177.834 mJ   493 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op035 x2   aten.linear.default                    410.0 us   209.037 mJ   495 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op036 x2   aten.gelu.default                      577.5 us   292.298 mJ   490 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  swin_tiny_patch4_window7_224/op037 x2   aten.linear.default                    386.0 us   196.801 mJ   490 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op038 x2   aten.add.Tensor                        213.5 us    92.182 mJ   418 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op039 x1   aten.roll.default                      384.1 us   195.087 mJ   488 W | at::native::roll_cuda_kernel<float> | at::native::roll_cuda_kernel<flo
+  swin_tiny_patch4_window7_224/op040 x1   aten.add.Tensor                        249.4 us   126.216 mJ   487 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op041 x1   aten.roll.default                      384.7 us   194.669 mJ   489 W | at::native::roll_cuda_kernel<float> | at::native::roll_cuda_kernel<flo
+  swin_tiny_patch4_window7_224/op042 x1   aten.layer_norm.default                169.6 us    85.990 mJ   492 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op043 x1   aten.linear.default                    130.3 us    65.880 mJ   490 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_TNN
+  swin_tiny_patch4_window7_224/op044 x6   aten.layer_norm.default                113.0 us    55.992 mJ   485 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op045 x7   aten.pad.default                        76.1 us    31.208 mJ   393 W | Memcpy DtoD 
+  swin_tiny_patch4_window7_224/op046 x6   aten.linear.default                    201.0 us   103.577 mJ   484 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op047 x6   aten.mul.Tensor                         83.5 us    39.205 mJ   453 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op048 x6   aten.matmul.default                    383.4 us   193.177 mJ   490 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op049 x6   aten.index.Tensor                        2.6 us     0.502 mJ   161 W | at::native::vectorized_gather_kernel<16, long>
+  swin_tiny_patch4_window7_224/op050 x6   aten.add.Tensor                        123.5 us    62.527 mJ   490 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op051 x6   aten.softmax.int                       115.0 us    58.494 mJ   489 W | softmax_warp_forward<float, float, float, 6, false, false, 32>
+  swin_tiny_patch4_window7_224/op052 x6   aten.matmul.default                    255.7 us   129.058 mJ   485 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op053 x6   aten.linear.default                     83.8 us    42.774 mJ   490 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op054 x6   aten.add.Tensor                        108.5 us    45.953 mJ   410 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op055 x6   aten.layer_norm.default                109.2 us    56.050 mJ   490 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op056 x6   aten.linear.default                    269.1 us   134.287 mJ   486 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op057 x6   aten.gelu.default                      291.2 us   145.192 mJ   483 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  swin_tiny_patch4_window7_224/op058 x6   aten.linear.default                    233.1 us   118.430 mJ   493 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op059 x6   aten.add.Tensor                        108.5 us    45.829 mJ   409 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op060 x3   aten.roll.default                      195.2 us    97.757 mJ   485 W | at::native::roll_cuda_kernel<float> | at::native::roll_cuda_kernel<flo
+  swin_tiny_patch4_window7_224/op061 x3   aten.add.Tensor                        125.8 us    64.010 mJ   484 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op062 x3   aten.roll.default                      194.9 us    97.376 mJ   483 W | at::native::roll_cuda_kernel<float> | at::native::roll_cuda_kernel<flo
+  swin_tiny_patch4_window7_224/op063 x1   aten.layer_norm.default                 78.6 us    40.130 mJ   492 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op064 x1   aten.linear.default                    107.7 us    53.302 mJ   492 W | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_TNN
+  swin_tiny_patch4_window7_224/op065 x3   aten.layer_norm.default                 45.7 us    23.426 mJ   495 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op066 x2   aten.pad.default                        39.9 us    15.802 mJ   378 W | Memcpy DtoD 
+  swin_tiny_patch4_window7_224/op067 x2   aten.linear.default                    168.9 us    86.066 mJ   490 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op068 x2   aten.mul.Tensor                         43.4 us    20.023 mJ   444 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op069 x2   aten.matmul.default                    196.8 us    99.464 mJ   489 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op070 x2   aten.index.Tensor                        2.6 us     0.508 mJ   163 W | at::native::vectorized_gather_kernel<16, long>
+  swin_tiny_patch4_window7_224/op071 x2   aten.add.Tensor                         63.8 us    32.402 mJ   488 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op072 x2   aten.softmax.int                        59.1 us    30.229 mJ   493 W | softmax_warp_forward<float, float, float, 6, false, false, 32>
+  swin_tiny_patch4_window7_224/op073 x2   aten.matmul.default                    130.2 us    66.375 mJ   491 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  swin_tiny_patch4_window7_224/op074 x2   aten.linear.default                     59.5 us    30.270 mJ   489 W | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op075 x2   aten.add.Tensor                         56.3 us    23.149 mJ   396 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op076 x2   aten.layer_norm.default                 45.3 us    23.258 mJ   489 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  swin_tiny_patch4_window7_224/op077 x2   aten.linear.default                    227.6 us   113.106 mJ   487 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op078 x2   aten.gelu.default                      148.0 us    72.954 mJ   473 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  swin_tiny_patch4_window7_224/op079 x2   aten.linear.default                    199.7 us   100.440 mJ   492 W | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bias_TNN
+  swin_tiny_patch4_window7_224/op080 x2   aten.add.Tensor                         56.3 us    23.161 mJ   396 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  swin_tiny_patch4_window7_224/op081 x1   aten.mean.dim                           21.3 us     8.300 mJ   372 W | at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::nati
+  swin_tiny_patch4_window7_224/op082 x1   aten.linear.default                      5.7 us     2.976 mJ   468 W | nvjet_sm90_sss_tf32_64x32_32x16_1x2_h_bz_bias_TNT
+  closure: sum of ops 0.1142 J/img vs whole model 0.1259 J/img | 234.7 vs 253.6 us/img
+
+=== vit_small_patch16_224.augreg_in21k_ft_in1k: recording one forward pass
+  12 distinct ops
+  vit_small_patch16_224/op000 x1   aten.conv2d.default                   1106.5 us   564.009 mJ   490 W | sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_
+  vit_small_patch16_224/op001 x1   aten.cat.default                       127.7 us    64.773 mJ   491 W | at::native::CatArrayBatchedCopy<at::native::OpaqueType<4u>, unsigned i
+  vit_small_patch16_224/op002 x1   aten.add.Tensor                         82.5 us    41.956 mJ   490 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  vit_small_patch16_224/op003 x25  aten.layer_norm.default                110.6 us    56.099 mJ   483 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  vit_small_patch16_224/op004 x12  aten.linear.default                    205.4 us   102.911 mJ   489 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_small_patch16_224/op005 x12  aten.scaled_dot_product_attention.     877.4 us   443.679 mJ   491 W | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  vit_small_patch16_224/op006 x12  aten.linear.default                     84.5 us    42.934 mJ   488 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_small_patch16_224/op007 x24  aten.add.Tensor                        109.1 us    46.140 mJ   407 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  vit_small_patch16_224/op008 x12  aten.linear.default                    260.1 us   134.814 mJ   491 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_small_patch16_224/op009 x12  aten.gelu.default                      292.5 us   146.217 mJ   487 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  vit_small_patch16_224/op010 x12  aten.linear.default                    235.2 us   119.379 mJ   492 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_small_patch16_224/op011 x1   aten.linear.default                      3.7 us     1.547 mJ   361 W | nvjet_sm90_sss_tf32_64x32_32x16_1x2_h_bz_bias_TNT
+  closure: sum of ops 0.0588 J/img vs whole model 0.0581 J/img | 117.8 vs 117.0 us/img
+
+=== vit_base_patch16_224.augreg_in1k: recording one forward pass
+  12 distinct ops
+  vit_base_patch16_224/op000 x1   aten.conv2d.default                   1864.7 us   902.483 mJ   494 W | sm80_xmma_fprop_implicit_gemm_indexed_f32f32_f32f32_f32_nchwkcrs_nchw_
+  vit_base_patch16_224/op001 x1   aten.cat.default                       309.7 us   153.415 mJ   487 W | at::native::CatArrayBatchedCopy<at::native::OpaqueType<4u>, unsigned i
+  vit_base_patch16_224/op002 x1   aten.add.Tensor                        161.4 us    82.082 mJ   491 W | at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_noc
+  vit_base_patch16_224/op003 x25  aten.layer_norm.default                170.5 us    86.466 mJ   492 W | at::native::vectorized_layer_norm_kernel<float, float, false>
+  vit_base_patch16_224/op004 x12  aten.linear.default                    687.4 us   338.551 mJ   484 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_base_patch16_224/op005 x12  aten.scaled_dot_product_attention.    1718.4 us   873.539 mJ   486 W | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  vit_base_patch16_224/op006 x12  aten.linear.default                    234.4 us   117.148 mJ   498 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_base_patch16_224/op007 x24  aten.add.Tensor                        214.6 us    91.964 mJ   413 W | at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_a
+  vit_base_patch16_224/op008 x12  aten.linear.default                    874.8 us   444.689 mJ   489 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_base_patch16_224/op009 x12  aten.gelu.default                      580.4 us   291.862 mJ   487 W | at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKerne
+  vit_base_patch16_224/op010 x12  aten.linear.default                    798.1 us   402.166 mJ   494 W | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bias_TNN
+  vit_base_patch16_224/op011 x1   aten.linear.default                      4.8 us     2.535 mJ   464 W | nvjet_sm90_sss_tf32_64x32_32x16_1x2_h_bz_bias_TNT
+  closure: sum of ops 0.1372 J/img vs whole model 0.1324 J/img | 275.3 vs 266.9 us/img
+
+=== experiments
+  E1_conv_groups/groups1                         796.2 us   411.522 mJ   489 W  218.5 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups2                         570.5 us   291.338 mJ   496 W  152.5 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups4                         515.7 us   260.904 mJ   490 W   84.3 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups8                         483.7 us   244.583 mJ   486 W   45.0 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups16                        487.0 us   246.781 mJ   490 W   22.3 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups32                        487.0 us   246.511 mJ   491 W   11.2 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups64                        529.6 us   268.099 mJ   486 W    5.1 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E1_conv_groups/groups128                       674.4 us   285.695 mJ   411 W    2.0 TFLOP/s | cudnn::cnn::conv2d_grouped_direct_kernel<false, true, false,
+  E1_conv_groups/groups256                       373.1 us   190.436 mJ   487 W    1.8 TFLOP/s | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  E2_kernel_size/regular_3x3                     802.5 us   403.409 mJ   479 W  216.8 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E2_kernel_size/depthwise_3x3                   373.1 us   189.927 mJ   486 W    1.8 TFLOP/s | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  E2_kernel_size/regular_5x5                    1767.6 us   864.978 mJ   496 W  273.4 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E2_kernel_size/depthwise_5x5                   629.0 us   321.436 mJ   488 W    3.0 TFLOP/s | at::native::conv_depthwise2d_forward_kernel<5, float, int>
+  E2_kernel_size/regular_7x7                    5353.3 us  2484.710 mJ   494 W  176.9 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E2_kernel_size/depthwise_7x7                  1280.5 us   627.824 mJ   470 W    2.9 TFLOP/s | at::native::conv_depthwise2d_forward_kernel_generic<float, i
+  E3_pointwise_width/c32                          11.0 us     5.889 mJ   484 W   15.4 TFLOP/s | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x64_16x6_n
+  E3_pointwise_width/c64                          21.4 us    11.094 mJ   484 W   31.7 TFLOP/s | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x64_16x6_n
+  E3_pointwise_width/c128                         48.6 us    24.738 mJ   484 W   56.0 TFLOP/s | cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x128_16x4_
+  E3_pointwise_width/c256                         95.8 us    48.802 mJ   484 W  113.5 TFLOP/s | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x
+  E3_pointwise_width/c512                        333.5 us   168.518 mJ   495 W  130.4 TFLOP/s | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x
+  E3_pointwise_width/c1024                      1191.3 us   608.545 mJ   496 W  146.0 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E3_pointwise_width/c2048                      3566.0 us  1758.321 mJ   493 W  195.1 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E4_layout/resnet_conv2_3x3_NCHW                458.0 us   234.664 mJ   482 W  213.6 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E4_layout/resnet_conv1_1x1_NCHW                250.9 us   126.931 mJ   488 W  173.3 TFLOP/s | Memset  | sm90_xmma_gemm_f32f32_tf32f32_f32_nn_n_tilesize64x
+  E4_layout/effnet_depthwise_3x3_NCHW           1115.8 us   569.854 mJ   488 W    1.8 TFLOP/s | at::native::conv_depthwise2d_forward_kernel<3, float, int>
+  E4_layout/resnet_conv2_3x3_NHWC                324.6 us   163.817 mJ   499 W  301.4 TFLOP/s | Memset  | sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_n
+  E4_layout/resnet_conv1_1x1_NHWC                226.6 us   114.442 mJ   487 W  191.9 TFLOP/s | Memset  | sm90_xmma_fprop_implicit_gemm_f32f32_tf32f32_f32_n
+  E4_layout/effnet_depthwise_3x3_NHWC            493.4 us   248.155 mJ   492 W    4.1 TFLOP/s | conv2d_c1_k1_nhwc
+  E5_linear_width/d96                             55.7 us    28.568 mJ   490 W   66.8 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bi
+  E5_linear_width/d192                           106.4 us    54.081 mJ   491 W  139.7 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bi
+  E5_linear_width/d384                           268.6 us   133.944 mJ   489 W  221.5 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bi
+  E5_linear_width/d768                           882.2 us   443.790 mJ   491 W  269.7 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bi
+  E5_linear_width/d1024                         1552.0 us   774.799 mJ   496 W  272.6 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bi
+  E6_attention/vitS_sdpa_default                 885.9 us   439.375 mJ   490 W   17.2 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E6_attention/vitS_sdpa_math                   1329.4 us   679.420 mJ   491 W   11.5 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/vitS_manual                       763.4 us   387.824 mJ   489 W   20.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/vitB_sdpa_default                1724.3 us   869.054 mJ   493 W   17.7 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E6_attention/vitB_sdpa_math                   2644.2 us  1341.736 mJ   493 W   11.5 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/vitB_manual                      1502.0 us   759.512 mJ   489 W   20.3 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/swin_s1_noshift_manual           2529.5 us  1283.556 mJ   494 W    6.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/swin_s1_noshift_fused            1921.8 us   967.560 mJ   495 W    7.9 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Fil
+  E6_attention/swin_s1_shift_manual             3027.4 us  1546.124 mJ   499 W    5.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/swin_s1_shift_fused              3653.8 us  1860.795 mJ   493 W    4.1 TFLOP/s | at::native::elementwise_kernel<128, 2, at::native::gpu_kerne
+  E6_attention/swin_s3_noshift_manual            656.8 us   332.005 mJ   489 W    5.7 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/swin_s3_noshift_fused             490.6 us   248.531 mJ   498 W    7.7 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Fil
+  E6_attention/swin_s3_shift_manual              784.6 us   398.229 mJ   493 W    4.8 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::AUn
+  E6_attention/swin_s3_shift_fused               927.2 us   469.229 mJ   484 W    4.1 TFLOP/s | at::native::elementwise_kernel<128, 2, at::native::gpu_kerne
+  E7_batch/vitB_fc1_b1                             9.3 us     4.962 mJ   483 W  100.4 TFLOP/s | nvjet_sm90_sss_tf32_96x64_32x10_1x2_h_bz_bias_TNN
+  E7_batch/vitB_attention_b1                      31.4 us     8.237 mJ   243 W    3.8 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b1_cold                       3.1 us     1.130 mJ   313 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b1_warm                       2.2 us     0.781 mJ   297 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b2                            10.6 us     5.730 mJ   488 W  175.1 TFLOP/s | nvjet_sm90_sss_tf32_128x80_32x8_4x1_v_bz_bias_TNT
+  E7_batch/vitB_attention_b2                      32.0 us    11.553 mJ   339 W    7.5 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b2_cold                       4.5 us     1.956 mJ   385 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b2_warm                       2.8 us     1.297 mJ   398 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b4                            15.8 us     8.543 mJ   491 W  234.7 TFLOP/s | nvjet_sm90_sss_tf32_128x160_32x5_4x1_v_bz_coopA_bias_TNT
+  E7_batch/vitB_attention_b4                      41.1 us    20.189 mJ   462 W   11.6 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b4_cold                       6.7 us     3.535 mJ   485 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b4_warm                       4.0 us     2.240 mJ   484 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b8                            27.1 us    14.573 mJ   486 W  274.4 TFLOP/s | nvjet_sm90_sss_tf32_256x144_32x4_2x1_v_bz_coopA_bias_TNT
+  E7_batch/vitB_attention_b8                      59.9 us    31.056 mJ   485 W   15.9 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b8_cold                      15.1 us     7.784 mJ   486 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b8_warm                       8.1 us     4.251 mJ   488 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b16                           55.5 us    28.935 mJ   489 W  267.9 TFLOP/s | nvjet_sm90_sss_tf32_256x144_32x4_1x2_h_bz_coopA_bias_TNT
+  E7_batch/vitB_attention_b16                    115.7 us    59.113 mJ   487 W   16.5 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b16_cold                     38.7 us    18.322 mJ   455 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b16_warm                     38.3 us    18.154 mJ   455 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b32                          111.0 us    57.634 mJ   489 W  268.0 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bi
+  E7_batch/vitB_attention_b32                    225.6 us   114.719 mJ   488 W   16.9 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b32_cold                     76.2 us    37.022 mJ   469 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b32_warm                     76.2 us    36.684 mJ   465 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b64                          230.2 us   113.577 mJ   494 W  258.4 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bi
+  E7_batch/vitB_attention_b64                    441.0 us   223.473 mJ   490 W   17.3 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b64_cold                    148.7 us    73.409 mJ   479 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b64_warm                    148.6 us    73.408 mJ   477 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b128                         439.1 us   224.179 mJ   492 W  271.0 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_2x1_v_bz_coopB_bi
+  E7_batch/vitB_attention_b128                   855.2 us   439.032 mJ   488 W   17.8 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b128_cold                   292.7 us   146.305 mJ   484 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b128_warm                   292.7 us   145.416 mJ   482 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_fc1_b256                         876.6 us   444.792 mJ   494 W  271.5 TFLOP/s | Memset  | nvjet_sm90_sss_tf32_192x192_32x4_1x2_h_bz_coopB_bi
+  E7_batch/vitB_attention_b256                  1737.1 us   867.651 mJ   486 W   17.6 TFLOP/s | fmha_cutlassF_f32_aligned_64x64_rf_sm80 | Memset  | Memset 
+  E7_batch/vitB_gelu_b256_cold                   580.2 us   291.565 mJ   488 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E7_batch/vitB_gelu_b256_warm                   580.2 us   289.740 mJ   484 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E8_memory_ops/batchnorm_eval                  1421.5 us   616.869 mJ   420 W    0.0 TFLOP/s | cudnn::bn_fw_inf_1C11_kernel_NCHW<float, float, true, 1>
+  E8_memory_ops/relu                            1267.0 us   520.166 mJ   398 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::lau
+  E8_memory_ops/relu_inplace                    1280.7 us   504.099 mJ   382 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::lau
+  E8_memory_ops/silu                            1266.5 us   610.945 mJ   471 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::sil
+  E8_memory_ops/gelu                            1266.9 us   631.512 mJ   484 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::Gel
+  E8_memory_ops/add_residual                    1860.5 us   785.027 mJ   410 W    0.0 TFLOP/s | at::native::vectorized_elementwise_kernel<4, at::native::CUD
+  E8_memory_ops/copy_nchw_to_nhwc               2431.7 us  1216.153 mJ   488 W    0.0 TFLOP/s | at::native::elementwise_kernel<128, 2, at::native::gpu_kerne
+  E8_memory_ops/layernorm_vitB                   168.0 us    84.638 mJ   490 W    0.0 TFLOP/s | at::native::vectorized_layer_norm_kernel<float, float, false
+  E8_memory_ops/se_squeeze_mean                  212.0 us   101.044 mJ   457 W    0.0 TFLOP/s | at::native::reduce_kernel<512, 1, at::native::ReduceOp<float
+  E8_memory_ops/se_excite_mul                    472.7 us   239.324 mJ   481 W    0.0 TFLOP/s | at::native::elementwise_kernel<128, 2, at::native::gpu_kerne
+  E9_fusion/separate                             624.1 us   315.625 mJ   487 W  156.8 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+  E9_fusion/bn_folded                            621.4 us   313.579 mJ   482 W  157.4 TFLOP/s | cudnn::engines_precompiled::nchwToNhwcKernel<float, float, f
+    ERROR E9_fusion/compiled: InductorError: AssertionError: libcuda.so cannot found!
+Possible files are located at ['/usr/local/cuda/compat/lib/libcuda.so.1'].Please create a symlink of libcuda.so to any of the files.
+
+Set TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). F
+  E9_fusion/compiled                               nan us       nan mJ   nan W    nan TFLOP/s | 
+
+saved in /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/results/v2.2_results/opbench_1614841
+FAILED: 1 of 394 cases did not run:
+  E9_fusion/compiled: InductorError: AssertionError: libcuda.so cannot found!
+Possible files are located at ['/usr/local/cuda/compat/lib/libcuda.so.1'].Please create a symlink of libcuda.so to any of the files.
+
+Set TORCHDYNAMO_VERBOSE=1 for the full Dynamo stack trace (please do this especially if you're reporting a bug to PyTorch). F
+=== JOB_STATISTICS ===
+=== current date     : Sat Dec 12 03:00:31 CET 2026
+= Job-ID             : 1614841 on helma
+= Job-Name           : vision-opbench
+= Job-Command        : /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/script_v2.2/run_opbench.sbatch
+= Initial workdir    : /hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/script_v2.2
+= Queue/Partition    : h100
+= Slurm account      : ihpc with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 04:00:00
+= Elapsed runtime    : 00:20:30
+= Total RAM usage    : 7.8 GiB of assigned 175 GiB (4.5%)
+= Node list          : h14-05
+= Subm/Elig/Start/End: 2026-12-12T02:34:00 / 2026-12-12T02:39:53 / 2026-12-12T02:40:01 / 2026-12-12T03:00:31
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              23.5G   104.9G   209.7G        N/A     312      300K     400K        N/A    
+    /hnvme                 23.7G     0.0K     0.0K        N/A   1,306       61K      81K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:06:00.0, 128113, 0 %, 0 %, 518 MiB, 1435 ms
+NVIDIA H100, 00000000:06:00.0, 128405, 0 %, 0 %, 518 MiB, 1020 ms
+NVIDIA H100, 00000000:06:00.0, 128071, 91 %, 70 %, 9694 MiB, 1218333 ms
