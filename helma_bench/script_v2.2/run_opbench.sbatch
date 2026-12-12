@@ -6,10 +6,11 @@
 #SBATCH --export=NONE
 #SBATCH --output=/hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/results/v2.2_results/logs/%x-%j.out
 #SBATCH --error=/hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis/helma_bench/results/v2.2_results/logs/%x-%j.err
-# Every operation of every model, measured alone: kernels, time, energy (step 1), hardware counters (step 2).
+# Every operation of every model, measured alone: kernels, time, energy (step 1), hardware counters (step 2), plots (step 3).
 #   sbatch run_opbench.sbatch                                                     (full run, ~1.5-2 h)
 #   sbatch --time=00:20:00 run_opbench.sbatch --quick --models resnet50.a1_in1k   (short check)
 unset SLURM_EXPORT_ENV
+set -e    # any step that fails stops the job: the job then shows as FAILED in sacct, no later step runs
 
 ROOT=/hnvme/workspace/ihpc180h-thesis_bench/Uzair-Master-Thesis
 SIF=$ROOT/helma_bench/apptainer/vision_env.sif
@@ -27,3 +28,6 @@ nvidia-smi
 apptainer exec --nv --bind /hnvme $SIF python opbench_vision.py --out $OUT "$@"
 # step 2: Nsight Compute counters for exactly the same ops and cases (same folder)
 apptainer exec --nv --bind /hnvme $SIF python opbench_vision.py --ncu --out $OUT "$@"
+# step 3: plots (only reached if steps 1 and 2 measured everything)
+apptainer exec --bind /hnvme $SIF python plot_opbench.py $OUT
+echo "ALL STEPS OK: results and plots in $OUT"

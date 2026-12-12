@@ -94,8 +94,10 @@ class Power:
             pynvml.nvmlInit()
             uuid = "GPU-" + str(torch.cuda.get_device_properties(0).uuid).replace("GPU-", "")
             self.h, self.nv = pynvml.nvmlDeviceGetHandleByUUID(uuid), pynvml
-        except Exception as e:          # no GPU / no NVML: times only, energy stays empty
-            print(f"  NVML not available ({e}): no energy numbers", flush=True)
+        except Exception as e:
+            if DEV == "cuda":
+                sys.exit(f"FAILED: cannot read the GPU energy counter (NVML): {e}")
+            print(f"  NVML not available ({e}): CPU code test, no energy numbers", flush=True)
 
     def energy_mJ(self):
         return self.nv.nvmlDeviceGetTotalEnergyConsumption(self.h) if self.h else 0
@@ -703,7 +705,15 @@ def energy_run(a):
     info["idle_W_end"] = power.idle_W()
     with open(os.path.join(a.out, "run_info.json"), "w") as f:
         json.dump(info, f, indent=1)
+    failed = [r["id"] + ": " + r["error"] for r in ops + exps if r.get("error")]
+    no_graph = [r["id"] for r in ops + exps if r.get("cuda_graph") is False and DEV == "cuda"]
     print(f"\nsaved in {a.out}", flush=True)
+    if no_graph:
+        print(f"NOTE: {len(no_graph)} cases ran without CUDA graph (eager loop): {no_graph}", flush=True)
+    if failed:
+        print(f"FAILED: {len(failed)} of {len(ops) + len(exps)} cases did not run:", *failed, sep="\n  ", flush=True)
+        sys.exit(1)
+    print("STEP 1 OK: every case measured", flush=True)
 
 
 # =============================================================================
@@ -762,7 +772,7 @@ def ncu_run(a):
     rep_dir = os.path.join(a.out, "reports")
     os.makedirs(rep_dir, exist_ok=True)
     targets = list(a.models) + ([] if a.skip_experiments else ["experiments"])
-    per_kernel = []
+    per_kernel, problems = [], []
     for t in targets:
         name = t.split(".")[0]
         sets = {}
@@ -779,6 +789,7 @@ def ncu_run(a):
             report = next((rep + e for e in (".ncu-rep", ".ncu-repz") if os.path.exists(rep + e)), None)
             if p.returncode != 0 or report is None or not os.path.exists(ids_file):
                 print(f"  {name} {mset}: ncu FAILED\n{(p.stdout + p.stderr)[-2000:]}", flush=True)
+                problems.append(f"{name} {mset}: ncu run failed")
                 continue
             with open(rep + ".csv", "w") as f:
                 subprocess.run([ncu, "--import", report, "--csv", "--page", "raw", "--print-units", "base",
@@ -786,8 +797,13 @@ def ncu_run(a):
             df = nv.read_ncu_csv(rep + ".csv")
             if df.empty:
                 print(f"  {name} {mset}: ncu report has no kernels", flush=True)
+                problems.append(f"{name} {mset}: report has no kernels")
                 continue
             ids = json.load(open(ids_file))
+            n_markers = int(df["Kernel Name"].str.contains(MARKER).sum())
+            if n_markers != len(ids):
+                problems.append(f"{name} {mset}: {n_markers} markers for {len(ids)} cases (cannot map kernels to ops)")
+                continue
             df = assign_cases(df.sort_values("ID").reset_index(drop=True), ids).rename(columns=nv.SHORT)
             df["kernel"] = df["Kernel Name"].map(short_kernel_name)
             sets[mset] = df.drop(columns=["Kernel Name"])
@@ -828,6 +844,17 @@ def ncu_run(a):
     with open(os.path.join(a.out, "ncu_info.json"), "w") as f:
         json.dump({"ncu": version, "metrics": metrics}, f, indent=1)
     print(f"saved ncu_ops.csv and ncu_kernels.csv in {a.out}", flush=True)
+    measured = set(pd.read_csv(os.path.join(a.out, "ncu_ops.csv")).id)
+    for f in ("ops.csv", "experiments.csv"):
+        path = os.path.join(a.out, f)
+        if os.path.exists(path):
+            missing = sorted(set(pd.read_csv(path).id) - measured)
+            if missing:
+                problems.append(f"{len(missing)} cases from {f} have no ncu counters (e.g. ops with no GPU kernel): {missing[:20]}")
+    if problems:
+        print("FAILED: Nsight step incomplete:", *problems, sep="\n  ", flush=True)
+        sys.exit(1)
+    print("STEP 2 OK: counters for every case", flush=True)
 
 
 # =============================================================================
