@@ -607,7 +607,7 @@ def experiment_cases(batch=BATCH, quick=False):
         unary_case("E8_memory_ops", "se_squeeze_mean", (B, 768, 24, 24), lambda x: x.mean((2, 3), keepdim=True), B),
         unary_case("E8_memory_ops", "se_excite_mul", (B, 768, 24, 24), lambda x, s: x * s, B, second=(B, 768, 1, 1)),
     ]
-    # E9 fusion: conv -> BatchNorm -> ReLU as 3 ops, with BN folded into the conv, and torch.compile
+    # E9 fusion: conv -> BatchNorm -> ReLU as 3 ops vs BN folded into the conv weights
     def fusion(kind):
         def build():
             x = rand(B, 256, 18, 18)
@@ -616,15 +616,12 @@ def experiment_cases(batch=BATCH, quick=False):
             bnf.running_var.uniform_(0.5, 2)
             if kind == "separate":
                 return lambda: F.relu(bnf(conv(x)))
-            if kind == "bn_folded":
-                s = bnf.weight / torch.sqrt(bnf.running_var + bnf.eps)
-                w = conv.weight * s.view(-1, 1, 1, 1)
-                b = bnf.bias - bnf.running_mean * s
-                return lambda: F.relu(F.conv2d(x, w, b, padding=1))
-            f = torch.compile(lambda t: F.relu(bnf(conv(t))))
-            return lambda: f(x)
+            s = bnf.weight / torch.sqrt(bnf.running_var + bnf.eps)      # bn_folded: BN merged into the conv
+            w = conv.weight * s.view(-1, 1, 1, 1)
+            b = bnf.bias - bnf.running_mean * s
+            return lambda: F.relu(F.conv2d(x, w, b, padding=1))
         return build
-    for kind in ["separate", "bn_folded", "compiled"]:
+    for kind in ["separate", "bn_folded"]:      # torch.compile left out: the container's Triton cannot find libcuda.so
         cases.append(exp_case("E9_fusion", kind, fusion(kind), (B * 256 * 18 * 18 + 256 * 256 * 9) * 4, B,
                               note="ResNet layer3 conv2 + bn2 + act2"))
     if quick:
