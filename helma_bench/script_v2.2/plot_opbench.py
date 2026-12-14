@@ -20,6 +20,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 
 from plot_profile import KIND_COLOR, KINDS, MODELS  # noqa: E402  same names and colours as the other plots
 
@@ -154,10 +155,14 @@ def experiment_figs(exps, out):
                 ax.plot(s.images_per_call, y, ls=ls, marker="o", color=color, lw=2, label=label)
             ax.set_xscale("log", base=2)
             ax.set_yscale("log")
+            bs = sorted(e.images_per_call.unique())
+            ax.set_xticks(bs, [str(int(b)) for b in bs])
+            ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+            ax.yaxis.set_minor_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
             ax.set_xlabel("Batch size")
             ax.set_ylabel("Energy per image (mJ)" if "mJ_per_img" in e and e.mJ_per_img.notna().any() else "Time per image (µs)")
             ax.legend(frameon=False)
-            ax.set_title("E7  Batch size: GEMM keeps getting cheaper, attention flattens, GELU loses the cache")
+            ax.set_title("E7  Batch size: energy per image of one GEMM, one attention and one GELU (ViT-B shapes)")
         elif name in ("E1_conv_groups", "E2_kernel_size", "E3_pointwise_width", "E5_linear_width"):
             # everything relative to the first case, so FLOPs, time and energy share one axis
             fig, ax = plt.subplots(figsize=(10, 5.5))
@@ -210,8 +215,14 @@ def main():
         problems.append("ops.csv missing or some ops have no measured energy")
     if not len(exps) or "J_call" not in exps or exps.J_call.isna().any():
         problems.append("experiments.csv missing or some cases have no measured energy")
-    if "dram_MB" not in ops or ops.dram_MB.isna().any():
-        problems.append("ncu_ops.csv missing or some ops have no measured DRAM bytes")
+    if "dram_MB" not in ops:
+        problems.append("ncu_ops.csv missing")
+    else:
+        drv = kern[kern.kernel.str.startswith(("Memcpy", "Memset"))]
+        copy_only = set(kern.id) - set(kern[~kern.index.isin(drv.index)].id)    # only driver copies: Nsight cannot measure
+        lacking = ops[ops.dram_MB.isna() & ~ops.id.isin(copy_only)]
+        if len(lacking):
+            problems.append(f"{len(lacking)} ops have no measured DRAM bytes: {list(lacking.id)[:10]}")
     if problems:
         sys.exit("FAILED: no plots, measured data incomplete:\n  " + "\n  ".join(problems))
     if len(ops):

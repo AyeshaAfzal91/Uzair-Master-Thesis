@@ -762,6 +762,13 @@ def ncu_target(target, batch, quick):
         json.dump([c["id"] for c in cases], f)
 
 
+def copy_only_cases(folder):
+    """Cases whose only GPU work is a driver Memcpy/Memset (no kernel, so nothing for Nsight Compute to measure)."""
+    k = pd.read_csv(os.path.join(folder, "kernels.csv"))
+    drv = k.kernel.str.startswith(("Memcpy", "Memset"))
+    return set(k.id) - set(k[~drv].id)
+
+
 def ncu_run(a):
     import ncu_vision as nv
     ncu, version = nv.find_ncu()
@@ -842,12 +849,16 @@ def ncu_run(a):
         json.dump({"ncu": version, "metrics": metrics}, f, indent=1)
     print(f"saved ncu_ops.csv and ncu_kernels.csv in {a.out}", flush=True)
     measured = set(pd.read_csv(os.path.join(a.out, "ncu_ops.csv")).id)
+    copy_only = copy_only_cases(a.out)
     for f in ("ops.csv", "experiments.csv"):
         path = os.path.join(a.out, f)
         if os.path.exists(path):
-            missing = sorted(set(pd.read_csv(path).id) - measured)
-            if missing:
-                problems.append(f"{len(missing)} cases from {f} have no ncu counters (e.g. ops with no GPU kernel): {missing[:20]}")
+            missing = set(pd.read_csv(path).id) - measured
+            if missing & copy_only:
+                print(f"NOTE: {len(missing & copy_only)} cases in {f} run only driver Memcpy/Memset (not kernels; Nsight "
+                      f"Compute cannot measure them; their time and energy are measured): {sorted(missing & copy_only)}", flush=True)
+            if missing - copy_only:
+                problems.append(f"{len(missing - copy_only)} cases from {f} have no ncu counters: {sorted(missing - copy_only)[:20]}")
     if problems:
         print("FAILED: Nsight step incomplete:", *problems, sep="\n  ", flush=True)
         sys.exit(1)
