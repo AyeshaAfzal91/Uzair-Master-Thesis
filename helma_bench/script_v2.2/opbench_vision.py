@@ -132,17 +132,20 @@ def nbytes(obj):
                for t in tree_leaves(obj) if isinstance(t, torch.Tensor))
 
 
-LIBRARY = [  # kernel name -> the library that provided it (first match wins)
-    ("PyTorch mem-efficient attention (CUTLASS)", "fmha"), ("cuBLAS", "nvjet"), ("cuBLAS", "cublas"),
-    ("cuDNN", "cudnn"), ("cuDNN", "fprop"), ("cuDNN", "conv2d_c"), ("CUTLASS (called by cuDNN / cuBLAS)", "cutlass"),
-    ("cuBLAS / cuDNN", "xmma"), ("cuBLAS / cuDNN", "gemm"), ("Triton (torch.compile)", "triton"),
-    ("PyTorch native", "at::"), ("PyTorch native", "at_cuda"), ("driver", "memset"), ("driver", "memcpy"),
-]
-
-
-def library(kernel):
-    k = kernel.lower()
-    return next((lib for lib, pat in LIBRARY if pat in k), "other")
+def library(kernel, chain=""):
+    """Which library ran this kernel: decided by the PyTorch call that launched it, then by the kernel name."""
+    n, c = kernel.lower(), chain.lower()
+    if n.startswith(("memcpy", "memset")):
+        return "driver copy (no kernel)"
+    if "efficient_attention" in c or "flash_attention" in c or "fmha" in n:
+        return "PyTorch attention (CUTLASS)"
+    if "cudnn" in c or "cudnn" in n:
+        return "cuDNN"
+    if any(p in n for p in ("gemm", "nvjet", "cublas", "xmma", "cutlass")):
+        return "cuBLAS"
+    if "triton" in n:
+        return "Triton"
+    return "PyTorch native"
 
 
 def kernels_of(fn):
@@ -160,8 +163,9 @@ def kernels_of(fn):
             while e is not None:
                 chain.append(e.name)
                 e = e.cpu_parent
+            ch = " > ".join(reversed(chain))
             rows.append({"kernel": short_kernel_name(k.name), "kernel_full": k.name, "kind": kernel_kind(k.name),
-                         "library": library(k.name), "us": k.duration, "chain": " > ".join(reversed(chain))})
+                         "library": library(k.name, ch), "us": k.duration, "chain": ch})
     if not rows:     # older/newer profiler without evt.kernels: names and times only
         for evt in prof.events():
             if str(getattr(evt, "device_type", "")).endswith("CUDA"):
