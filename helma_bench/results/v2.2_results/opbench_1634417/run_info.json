@@ -1,0 +1,13 @@
+{
+ "device": "NVIDIA H100",
+ "torch": "2.15.0a0+875d815502.nv26.10",
+ "cuda": "13.4",
+ "batch": 256,
+ "idle_W_start": 72.25037172591571,
+ "measure_s": 2.0,
+ "replay_s": 0.005,
+ "cold_bytes": 160000000.0,
+ "tf32": true,
+ "cudnn_benchmark": true,
+ "idle_W_end": 133.303154780388
+}

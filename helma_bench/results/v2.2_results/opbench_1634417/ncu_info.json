@@ -1,0 +1,24 @@
+{
+ "ncu": "Version 2026.3.1.0 (build 38829034) (public-release)",
+ "metrics": {
+  "memory": [
+   "gpu__time_duration.sum",
+   "dram__bytes_read.sum",
+   "dram__bytes_write.sum",
+   "lts__t_sector_hit_rate.pct"
+  ],
+  "compute": [
+   "gpu__time_duration.sum",
+   "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+   "dram__throughput.avg.pct_of_peak_sustained_elapsed",
+   "sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active",
+   "sm__warps_active.avg.pct_of_peak_sustained_active",
+   "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active",
+   "sm__pipe_tensor_op_dmma_cycles_active.avg.pct_of_peak_sustained_active",
+   "sm__pipe_tensor_op_hmma_cycles_active.avg.pct_of_peak_sustained_active",
+   "sm__pipe_tensor_op_hmma_type_hmma_hgmma_qgmma_cycles_active.avg.pct_of_peak_sustained_active",
+   "sm__pipe_tensor_op_imma_cycles_active.avg.pct_of_peak_sustained_active",
+   "sm__pipe_tensor_type_hmma_hgmma_qgmma_imma_igmma_bmma_bgmma_cycles_active.avg.pct_of_peak_sustained_active"
+  ]
+ }
+}
