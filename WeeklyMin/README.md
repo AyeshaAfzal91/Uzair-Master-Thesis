@@ -1,3 +1,15 @@
+## Dec 17
+
+## TODO
+- Start working on FAU theme presentation
+- Include each model's architecture 
+- Check Cuda core usages too along with tensor to justify compute bounds
+- MLP vs Squeeze-excite 
+- CNN models in depth and comparison
+- Attention manual vs Fused better description and explanation
+- More justification over bounds
+
+
 ## Nov 27
 
 ### DONE
